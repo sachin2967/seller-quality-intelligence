@@ -37,6 +37,20 @@ associations, and a diagnostic FastAPI/Streamlit demo.
 
 ## Results
 
+### Model development v2
+
+The tuned LightGBM challenger did not beat logistic regression on September validation
+or on the full March holdout. The promotion gate retained v1. The unseen-seller
+subset had a small retrospective AP gain with overlapping intervals.
+
+| March holdout | Sellers | Prevalence | v1 AP (95% CI) | v2 AP (95% CI) |
+| --- | ---: | ---: | ---: | ---: |
+| All | 961 | 0.6035 | 0.8119 (0.7853–0.8375) | 0.7901 (0.7612–0.8216) |
+| Unseen in training | 450 | 0.5711 | 0.7866 (0.7501–0.8217) | 0.7957 (0.7614–0.8341) |
+
+See the [development protocol](docs/MODEL_DEVELOPMENT.md) and [full report](model_v2_report.json)
+for ROC-AUC, Brier scores, review budgets, and the validation gate.
+
 ### Temporal observational benchmark (`temporal_benchmark_report.json`)
 
 The full-release rerun uses the same 6 scheduled cutoffs
@@ -164,10 +178,14 @@ and `make temporal` do. Docker: put the CSVs in `data/raw/` and run
 | `GET /api/sellers/{seller_id}` | Diagnostic score, drivers and playbook (`404` if unknown) |
 | `POST /api/score` | Score a hypothetical seller profile |
 
-Every scoring response includes `evaluation_scope`, `score_interpretation` and
-`action_scope` fields. `risk_probability` is a compatibility name for an uncalibrated
-score, not a calibrated probability. Production mode (`APP_ENV=production`) requires a
-32+ character `SELLER_API_KEY` sent as `X-API-Key`; bodies are capped at 64 KiB.
+Every scoring response includes `evaluation_scope`, `score_interpretation`,
+`action_scope`, and up to three model `reason_codes`. The compatibility field
+`risk_probability` contains the raw score. POST `/api/score` also accepts the
+eight point-in-time features described in the [model card](docs/MODEL_CARD.md).
+That payload uses the temporal artifact and returns `calibrated_probability`.
+The full-history model returns null for `calibrated_probability`. Production mode
+(`APP_ENV=production`) requires a
+32+ character `SELLER_API_KEY` sent as `X-API-Key`. Bodies are capped at 64 KiB.
 Operator authentication is not multi-user authorization; remote use needs TLS and
 access controls. See [docs/OPERATIONS.md](docs/OPERATIONS.md).
 

@@ -5,11 +5,14 @@
 | Track | Model | Purpose |
 | --- | --- | --- |
 | Temporal | Class-weighted logistic regression, 8 lookback features | Point-in-time retrospective benchmark |
+| Temporal | Optuna-tuned LightGBM challenger, same 8 lookback features | Evaluated and retained as a candidate |
 | Retrospective | Logistic regression baseline and LightGBM champion | Reconstruct a rule-derived label; served by the API |
 | Retrospective | Cox proportional hazards | In-sample association exploration |
 
-Temporal features: orders, items, GMV, average price, late rate, mean review, transit
-days and tenure days (all as of the cutoff).
+Temporal features use values available as of the cutoff. The API accepts
+`orders_lookback`, `items_lookback`, `gmv_lookback`, `avg_price_lookback`,
+`late_rate_lookback`, `mean_review_lookback`, `transit_days_lookback`, and
+`tenure_days_lookback`.
 
 ## Intended use
 
@@ -39,6 +42,14 @@ in the history when reviews are unavailable. Training uses only mature outcomes.
 Holdout Brier score is 0.2079.
 The README's old-vs-new table includes [the matched original-code rerun](../reports/temporal_migration_comparison.json).
 
+The v2 challenger reached AP **0.7901** (95% interval **0.7612–0.8216**) on all
+961 holdout sellers and **0.7957** (**0.7614–0.8341**) on the 450 unseen sellers.
+Logistic regression reached **0.8119** (**0.7853–0.8375**) and **0.7866**
+(**0.7501–0.8217**), respectively. September validation favored v1 by 0.0530 AP,
+so v2 was not promoted. Platt calibration reduced v2's full-holdout Brier score
+from 0.2288 to 0.2132. The historical F1 threshold flagged every holdout seller
+and remains an evaluation result. See [model development v2](MODEL_DEVELOPMENT.md).
+
 The rolling evaluation covers 11 eligible cutoffs. At 2018-04-01,
 fixed logistic regression achieved AP 0.8065 versus
 prevalence 0.5883. Its 95% seller-cluster interval was
@@ -55,10 +66,16 @@ is apparent in-sample.
 ## Limitations
 
 - Outcomes exclude incomplete or undelivered future orders, which can bias risk.
-- The single holdout has no uncertainty interval. Rolling intervals describe
-  within-window seller sampling and the windows overlap.
-- Scores are uncalibrated; `risk_probability` in the API is a compatibility field name.
-- No threshold selection, proportional-hazards diagnostics or censoring treatment.
+- The fixed-holdout intervals are conditional on March 2018 and the observed
+  class counts. Rolling intervals describe within-window seller sampling and the
+  rolling windows overlap.
+- Full-history scores are uncalibrated. The temporal API exposes historical Platt
+  probabilities separately from the raw `risk_probability` field. The v1 calibration
+  cohort produced a constant 0.6667 probability.
+- The original retrospective workflow has no threshold selection, proportional-hazards
+  diagnostics or censoring treatment. The v2 threshold is a historical F1 demonstration.
+- Repeated sellers can appear across fixed training and holdout windows. The
+  unseen-seller subset provides a separate estimate for sellers absent from training.
 - Cancellation rate is not a temporal feature because the point-in-time history holds
   completed deliveries only.
 - Recommended actions are heuristic and untested as interventions.
