@@ -240,3 +240,26 @@ def test_paired_difference_favours_the_better_reference_policy():
 def test_window_rejects_duplicate_sellers():
     with pytest.raises(ValueError, match="one labelled row per unique seller"):
         _window(["a", "a"], [0, 1], [0.1, 0.2])
+
+
+def test_precision_chart_renders_from_report_fields(tmp_path):
+    from scripts.plot_review_capacity import plot
+
+    names = (LOGISTIC, LIGHTGBM, LATE_RATE)
+    row = [{"precision_at_k": 0.9} for _ in BUDGETS]
+    report = {
+        "fixed_review_budgets": list(BUDGETS),
+        "windows": [{"policies": {n: row for n in names}}] * 2,
+        "uncertainty": {
+            "by_budget": {
+                str(b): {
+                    n: {"mean_precision": 0.9, "mean_precision_95": [0.85, 0.95]}
+                    for n in names
+                }
+                for b in BUDGETS
+            }
+        },
+    }
+    output = tmp_path / "chart.png"
+    plot(report, output)
+    assert output.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"

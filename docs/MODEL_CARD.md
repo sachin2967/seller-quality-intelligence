@@ -61,12 +61,18 @@ fixed logistic regression achieved AP 0.8065 versus
 prevalence 0.5883. Its 95% seller-cluster interval was
 0.7736–0.8377, conditional on that period.
 
-A separate fixed-capacity rolling comparison uses 11 overlapping monthly
-windows. At 100 reviews per month, fixed logistic regression averaged
-precision 0.950 and recall 0.210, compared with 0.900 and 0.195 for
-default LightGBM. The report counts sellers with unobserved deliveries
-separately from those with a delivery but without an eligible snapshot.
-See the [review-capacity report](../reports/rolling_review_capacity.json).
+A separate fixed-capacity rolling comparison measures **retrospective ranking
+quality** over 11 overlapping monthly windows. At a budget of 100 reviews per
+month, v1 averaged precision 0.950 (95% seller-bootstrap interval 0.918–0.967)
+and recall 0.210 (0.199–0.220). Default LightGBM reached 0.900 (0.870–0.920) and
+0.195, and the late-delivery-rate heuristic 0.603 (0.553–0.654). v1 caught more
+adverse-outcome sellers than LightGBM in 10 of 11 windows and more than the
+heuristic in all 11. The intervals resample sellers with draws shared across
+windows, because sellers repeat. Score thresholds frozen on validation windows
+overshot the budget as seller counts grew, so the reported policy is top-*k*
+ranking at each cutoff. Exclusions are counted per window: status-filtered
+orders, no observed delivery, and no eligible snapshot. There is no causal or
+savings claim. See the [review-capacity report](../reports/rolling_review_capacity.json).
 
 Retrospective 5-fold random-seller CV on 2,462 sellers
 (34.2% labeled at-risk) gives LightGBM ROC-AUC
@@ -92,4 +98,7 @@ is apparent in-sample.
   unseen-seller subset provides a separate estimate for sellers absent from training.
 - Cancellation rate is not a temporal feature because the point-in-time history holds
   completed deliveries only.
+- Capacity-study windows overlap in time, repeat sellers (1,220 of 1,367 appear
+  in more than one window), and from 2018-01 overlap the inspected March holdout.
+  Outcomes are right-censored for undelivered and status-filtered orders.
 - Recommended actions are heuristic and untested as interventions.

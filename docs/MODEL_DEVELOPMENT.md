@@ -107,7 +107,11 @@ March holdout ([report](../model_v2_report.json), `review_budgets`):
 | 200 | 178 (0.890 / 0.307) | 175 (0.875 / 0.302) |
 
 These are single-cutoff counts on a holdout that earlier reports had
-already inspected. They carry no interval and are not a prospective estimate.
+already inspected. They carry no interval and are not a prospective estimate. The
+[review-capacity study](../reports/rolling_review_capacity.json) repeats the
+comparison over 11 rolling monthly windows with seller-bootstrap intervals. It
+also tests budget thresholds frozen on validation windows: they overshot capacity
+as seller counts grew, which supports ranking at each cutoff over a fixed cutoff.
 
 ## Explanations and API
 

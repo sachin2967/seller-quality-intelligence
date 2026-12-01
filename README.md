@@ -136,28 +136,66 @@ make temporal
 python scripts/evaluate_rolling.py
 ```
 
-### Fixed-size seller review queues
+### Fixed-size seller review queues (retrospective ranking quality)
 
-The [capacity study](reports/rolling_review_capacity.json) compares three
-rankings across the same 11 rolling windows. Each month refits the fixed
-logistic and default LightGBM models using labels mature by that cutoff.
-The heuristic ranks sellers by their point-in-time late-delivery rate.
+The [capacity study](reports/rolling_review_capacity.json) asks a narrow question.
+If a team can review *k* sellers a month, how many of the *k* highest-ranked sellers
+had an adverse outcome (a late delivery or a review of 2 or lower) in the next 90 days?
+It compares three rankings over 11 overlapping monthly windows (2017-06 to 2018-04,
+477–974 evaluated sellers per window). Each month refits fixed-configuration v1
+logistic regression and default LightGBM on labels matured by that cutoff. The
+heuristic ranks sellers by their point-in-time late-delivery rate. Nothing was
+tuned on these windows.
 
-| Monthly review budget | v1 precision / recall | Default LightGBM precision / recall | Late-rate precision / recall |
-| ---: | ---: | ---: | ---: |
-| 50 | 0.984 / 0.109 | 0.920 / 0.100 | 0.525 / 0.058 |
-| 100 | 0.950 / 0.210 | 0.900 / 0.195 | 0.603 / 0.135 |
-| 200 | 0.881 / 0.384 | 0.862 / 0.373 | 0.707 / 0.315 |
+![Precision at each monthly review budget with 95% seller-bootstrap intervals](docs/images/capacity_precision_at_budget.png)
 
-Averages weight each month equally. At 100 reviews, default LightGBM
-found fewer positive sellers than v1 in 10 of 11 windows. The report
-also counts future-purchase sellers excluded because no delivery was
-observed by the grace period and those with an observed delivery but
-without an eligible snapshot. Months overlap and sellers can repeat.
-The counts describe retrospective review, with no causal or savings estimate.
+| Budget *k* | Policy | Precision (95% CI) | Recall (95% CI) | Per-window precision, min–max | Windows vs v1 (more / tied / fewer positives) |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 50 | v1 logistic | 0.984 (0.956–0.996) | 0.109 (0.103–0.115) | 0.94–1.00 | — |
+| 50 | Default LightGBM | 0.920 (0.887–0.944) | 0.100 (0.095–0.106) | 0.72–1.00 | 2 / 0 / 9 |
+| 50 | Late-rate heuristic | 0.525 (0.458–0.589) | 0.058 (0.051–0.066) | 0.36–0.64 | 0 / 0 / 11 |
+| 100 | v1 logistic | 0.950 (0.918–0.967) | 0.210 (0.199–0.220) | 0.92–0.98 | — |
+| 100 | Default LightGBM | 0.900 (0.870–0.920) | 0.195 (0.185–0.205) | 0.69–0.97 | 1 / 0 / 10 |
+| 100 | Late-rate heuristic | 0.603 (0.553–0.654) | 0.135 (0.122–0.147) | 0.45–0.71 | 0 / 0 / 11 |
+| 200 | v1 logistic | 0.881 (0.853–0.908) | 0.384 (0.370–0.401) | 0.745–0.955 | — |
+| 200 | Default LightGBM | 0.862 (0.836–0.883) | 0.373 (0.357–0.389) | 0.665–0.950 | 3 / 0 / 8 |
+| 200 | Late-rate heuristic | 0.707 (0.671–0.738) | 0.315 (0.296–0.333) | 0.53–0.795 | 0 / 0 / 11 |
+
+Estimates are equal-weight means over the 11 windows. Per-window prevalence is
+0.58–0.73, so every policy beats random review, and the heuristic only modestly.
+The intervals come from a percentile bootstrap (1,000 replicates, seed 42) that
+resamples **sellers**. Each replicate reuses one seller draw in every window,
+because 1,220 of the 1,367 sellers appear in more than one window (6.0 windows on
+average). Drawing independently per window treats those repeats as new evidence
+and narrows the interval, for example 0.929–0.959 instead of 0.918–0.967 for v1
+at *k* = 100. The paired v1 − LightGBM precision difference is 0.027–0.071 at
+*k* = 100 and 0.005–0.038 at *k* = 200.
+
+**Decision rule.** Review the top *k* sellers at each cutoff. This needs no fitted
+threshold. As a check, score thresholds were set for each budget on the five
+validation windows (2017-06 to 2017-10, all outcomes observed before the March
+holdout) and frozen for the six test windows. Seller populations grew, so the
+frozen v1 thresholds overshot the budget. At *k* = 50 they flagged 54–70 sellers
+a month and exceeded the budget in all six test windows. The late-rate threshold
+flagged 69–197. A fixed score cutoff does not hold a capacity, so the reported
+policy is the ranking.
+
+**Exclusions per window** (all in the report): 7–26 sellers whose only purchases
+had an order status the loader drops, 15–28 with no delivery observed by the end
+of the grace period, and 396–672 with an observed delivery but no eligible snapshot
+(fewer than two completed prior orders).
+
+**Scope.** This measures retrospective ranking quality on the historical label. It
+does not measure what reviewing a seller would change. The data supports no causal
+claim and no savings figure (Olist GMV is in BRL, and no intervention was observed).
+Limitations: sellers repeat across windows, the 90-day purchase windows of
+consecutive months overlap, and the windows from 2018-01 onward overlap the
+previously inspected March holdout. Outcomes are right-censored: undelivered and
+status-filtered orders have no observed outcome, which can bias observed risk.
 
 ```bash
 python scripts/evaluate_review_capacity.py --raw-dir data/raw/official_v2
+python scripts/plot_review_capacity.py
 ```
 
 ## Architecture
