@@ -6,7 +6,7 @@ while preventing multi-item order double-counting.
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Optional, Tuple
+
 import pandas as pd
 
 
@@ -35,7 +35,7 @@ class DataLoader:
     def __init__(self, config: RawDataConfig):
         self.config = config
 
-    def load_raw(self) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    def load_raw(self) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
         """Loads all four raw datasets with proper date parsing."""
         orders = pd.read_csv(
             self.config.orders_path,

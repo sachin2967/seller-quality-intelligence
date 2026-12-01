@@ -4,8 +4,8 @@
 
 | Track | Model | Purpose |
 | --- | --- | --- |
-| Temporal | Class-weighted logistic regression, 8 lookback features | Point-in-time retrospective benchmark |
-| Temporal | Optuna-tuned LightGBM challenger, same 8 lookback features | Evaluated and retained as a candidate |
+| Temporal | Class-weighted logistic regression, 8 lookback features | **Champion (v1).** Point-in-time retrospective benchmark |
+| Temporal | Optuna-tuned LightGBM challenger (v2), same 8 lookback features | Failed the promotion gate; registered, not served |
 | Retrospective | Logistic regression baseline and LightGBM champion | Reconstruct a rule-derived label; served by the API |
 | Retrospective | Cox proportional hazards | In-sample association exploration |
 
@@ -46,9 +46,15 @@ The v2 challenger reached AP **0.7901** (95% interval **0.7612–0.8216**) on al
 961 holdout sellers and **0.7957** (**0.7614–0.8341**) on the 450 unseen sellers.
 Logistic regression reached **0.8119** (**0.7853–0.8375**) and **0.7866**
 (**0.7501–0.8217**), respectively. September validation favored v1 by 0.0530 AP,
-so v2 was not promoted. Platt calibration reduced v2's full-holdout Brier score
-from 0.2288 to 0.2132. The historical F1 threshold flagged every holdout seller
-and remains an evaluation result. See [model development v2](MODEL_DEVELOPMENT.md).
+(paired 95% interval −0.0910 to −0.0141), so v2 was not promoted and **v1 remains
+champion**. Platt calibration reduced v2's full-holdout Brier score from 0.2288 to
+0.2132.
+
+**Decision rule.** The F1 threshold chosen on validation (0.3432) flagged all 961
+holdout sellers (580 TP, 381 FP), i.e. precision equal to prevalence. It is kept as a
+negative finding and is not the reported policy. The reported policy reviews the top
+*k* sellers by v1 score each month. On the March holdout, v1's top 50/100/200
+contained 48/92/178 adverse outcomes. See [model development v2](MODEL_DEVELOPMENT.md).
 
 The rolling evaluation covers 11 eligible cutoffs. At 2018-04-01,
 fixed logistic regression achieved AP 0.8065 versus
@@ -80,7 +86,8 @@ is apparent in-sample.
   probabilities separately from the raw `risk_probability` field. The v1 calibration
   cohort produced a constant 0.6667 probability.
 - The original retrospective workflow has no threshold selection, proportional-hazards
-  diagnostics or censoring treatment. The v2 threshold is a historical F1 demonstration.
+  diagnostics or censoring treatment. The recorded v1 and v2 F1 thresholds are degenerate
+  (they flag every seller), and the temporal API's `is_at_risk` field inherits that.
 - Repeated sellers can appear across fixed training and holdout windows. The
   unseen-seller subset provides a separate estimate for sellers absent from training.
 - Cancellation rate is not a temporal feature because the point-in-time history holds
