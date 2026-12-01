@@ -3,7 +3,7 @@ __pycache__/
 *$py.class
 .pytest_cache/
 data/raw/
-models/*.joblib
+models/**/*.joblib
 .venv/
 .env
 data/

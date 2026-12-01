@@ -17,20 +17,21 @@ from src.data.loader import DataLoader, RawDataConfig
 from src.evaluation.temporal import FEATURES, build_temporal_snapshots
 from src.evaluation.validation import matured_training_rows
 
+PURCHASE_WINDOW_DAYS = 90
+OUTCOME_GRACE_DAYS = 30
 
-def main():
-    root = Path(__file__).resolve().parent.parent
+
+def temporal_benchmark_data(raw_dir):
+    """Build exactly the fixed benchmark snapshots and split."""
     items = DataLoader(
-        RawDataConfig.from_directory(root / "data" / "raw")
+        RawDataConfig.from_directory(raw_dir)
     ).build_joined_item_level_dataset()
     cutoffs = list(pd.date_range("2017-01-01", "2018-05-01", freq="90D"))
-    purchase_window_days = 90
-    outcome_grace_days = 30
     snapshot = build_temporal_snapshots(
         items,
         cutoffs,
-        horizon_days=purchase_window_days,
-        outcome_grace_days=outcome_grace_days,
+        horizon_days=PURCHASE_WINDOW_DAYS,
+        outcome_grace_days=OUTCOME_GRACE_DAYS,
     )
     if snapshot.empty:
         raise RuntimeError("No eligible temporal snapshots; check raw data coverage.")
@@ -42,11 +43,21 @@ def main():
         raise RuntimeError(
             "Temporal split lacks both outcome classes; do not report classification metrics."
         )
-    model = make_pipeline(
+    return snapshot, train, test, cutoffs
+
+
+def temporal_baseline():
+    return make_pipeline(
         SimpleImputer(strategy="median"),
         StandardScaler(),
         LogisticRegression(class_weight="balanced", max_iter=1000, random_state=42),
     )
+
+
+def main():
+    root = Path(__file__).resolve().parent.parent
+    snapshot, train, test, cutoffs = temporal_benchmark_data(root / "data" / "raw")
+    model = temporal_baseline()
     model.fit(train[FEATURES], train.future_at_risk)
     prob = model.predict_proba(test[FEATURES])[:, 1]
     y = test.future_at_risk
@@ -63,10 +74,10 @@ def main():
             train.outcome_observation_end.max().date()
         ),
         "test_cutoff_from": "2018-01-01",
-        "purchase_window_days": purchase_window_days,
-        "outcome_grace_days": outcome_grace_days,
-        "outcome_observation_days_from_cutoff": purchase_window_days
-        + outcome_grace_days,
+        "purchase_window_days": PURCHASE_WINDOW_DAYS,
+        "outcome_grace_days": OUTCOME_GRACE_DAYS,
+        "outcome_observation_days_from_cutoff": PURCHASE_WINDOW_DAYS
+        + OUTCOME_GRACE_DAYS,
         "feature_columns": FEATURES,
         "snapshot_count": len(snapshot),
         "unique_sellers": int(snapshot.seller_id.nunique()),

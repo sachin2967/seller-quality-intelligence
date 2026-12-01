@@ -46,6 +46,8 @@ def loaded_demo(monkeypatch):
     }
     db = pd.DataFrame([row]).set_index("seller_id", drop=False)
     monkeypatch.setattr(api_module, "champion_model", StubModel())
+    monkeypatch.setattr(api_module, "legacy_calibration", None)
+    monkeypatch.setattr(api_module, "temporal_artifact", None)
     monkeypatch.setattr(
         api_module,
         "feature_names",
@@ -182,3 +184,44 @@ def test_operator_auth_and_production_key_requirement(monkeypatch):
     assert (
         client.get("/api/summary", headers={"X-API-Key": "x" * 32}).status_code == 200
     )
+
+def test_scoring_survives_explanation_errors(monkeypatch):
+    def broken(_):
+        raise RuntimeError("explanation failed")
+
+    monkeypatch.setattr(api_module.explainer, "explain_seller", broken)
+    response = client.post("/api/score", json={name: 1 for name in api_module.feature_names})
+    assert response.status_code == 200
+    assert response.json()["risk_probability"] == 0.65
+    assert response.json()["reason_codes"] == []
+    assert response.json()["top_drivers"] == []
+    assert response.json()["recommended_action"] is None
+    assert response.json()["calibrated_probability"] is None
+
+
+def test_temporal_api_returns_calibration_and_readable_reasons(monkeypatch):
+    from scripts.evaluate_temporal import temporal_baseline
+    from src.evaluation.temporal import FEATURES
+
+    x = pd.DataFrame({name: [1.0] * 6 for name in FEATURES})
+    x["late_rate_lookback"] = np.linspace(0, 1, 6)
+    fitted = temporal_baseline().fit(x, [0, 0, 0, 1, 1, 1])
+    monkeypatch.setattr(api_module, "temporal_artifact", {
+        "model": fitted,
+        "feature_names": FEATURES,
+        "calibration": {"slope": 1.0, "intercept": -2.0},
+        "threshold": 0.75,
+    })
+    payload = x.iloc[-1].to_dict() | {"mean_review_lookback": 3}
+    response = client.post("/api/score", json=payload)
+    assert response.status_code == 200
+    score = response.json()
+    assert score["calibrated_probability"] < score["risk_probability"]
+    assert not score["is_at_risk"]
+    assert score["reason_codes"][0]["feature_label"] == "Share of late deliveries"
+
+    monkeypatch.setattr(api_module, "explain_row", lambda *_: 1 / 0)
+    without_explanation = client.post("/api/score", json=payload)
+    assert without_explanation.status_code == 200
+    assert without_explanation.json()["reason_codes"] == []
+    assert without_explanation.json()["calibrated_probability"] == score["calibrated_probability"]
