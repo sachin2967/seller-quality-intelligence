@@ -39,17 +39,24 @@ associations, and a diagnostic FastAPI/Streamlit demo.
 
 ### Model development v2
 
-The tuned LightGBM challenger did not beat logistic regression on September validation
-or on the full March holdout. The promotion gate retained v1. The unseen-seller
-subset had a small retrospective AP gain with overlapping intervals.
+**v1 (class-weighted logistic regression) remains champion.** The Optuna-tuned
+LightGBM challenger won development cross-validation but lost the September
+promotion gate by 0.0530 AP (paired 95% interval −0.0910 to −0.0141), and it
+also scored lower on the full March holdout. The unseen-seller subset showed a
+small v2 gain with overlapping intervals.
 
 | March holdout | Sellers | Prevalence | v1 AP (95% CI) | v2 AP (95% CI) |
 | --- | ---: | ---: | ---: | ---: |
 | All | 961 | 0.6035 | 0.8119 (0.7853–0.8375) | 0.7901 (0.7612–0.8216) |
 | Unseen in training | 450 | 0.5711 | 0.7866 (0.7501–0.8217) | 0.7957 (0.7614–0.8341) |
 
+*Negative finding:* v2's validation-selected F1 threshold flagged all 961 holdout
+sellers, so precision equalled prevalence. The reported decision rule is instead a
+monthly top-*k* review budget. At *k* = 50/100/200, v1 caught 48/92/178 adverse
+outcomes on the March holdout, against 44/88/175 for v2.
+
 See the [development protocol](docs/MODEL_DEVELOPMENT.md) and [full report](model_v2_report.json)
-for ROC-AUC, Brier scores, review budgets, and the validation gate.
+for ROC-AUC, Brier scores, the validation gate, and a from-scratch reproduction check.
 
 ### Temporal observational benchmark (`temporal_benchmark_report.json`)
 

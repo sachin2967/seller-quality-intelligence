@@ -1,9 +1,14 @@
 
 # Model development v2
 
-Tuned LightGBM won development cross-validation. It fell short of v1 on the
-September validation gate and the full March holdout. The registry retained
-class-weighted logistic regression as temporal champion.
+**Decision: v1 (class-weighted logistic regression) remains the temporal
+champion.** Tuned LightGBM won development cross-validation, but the
+promotion gate is the September validation cohort, and there v2 was worse
+than v1 by 0.0530 AP (95% paired interval −0.0910 to −0.0141; bootstrap
+probability of higher AP 0.001). The March holdout agrees: AP 0.7901 for v2
+vs 0.8119 for v1 on 961 sellers (prevalence 0.6035). The registry kept v1.
+The only v2 gain was on the 450 unseen sellers: 0.7957 vs 0.7866, with
+overlapping intervals, so it is not evidence for v2.
 
 ## Snapshot and validation protocol
 
@@ -75,15 +80,34 @@ explanation, measured on the final challenger. It excludes HTTP overhead.
 | All | 0.2079 → 0.2433 | 0.2288 → 0.2132 |
 | Unseen sellers | 0.2213 → 0.2541 | 0.2173 → 0.2158 |
 
-The [full report](../model_v2_report.json) includes precision and recall for
-review budgets of 50, 100, and 200 unique sellers. In the full holdout, the
-first 50 reviews found 48 adverse outcomes for v1 and 44 for v2. The
-v2 F1 threshold of 0.3432 flagged all 961 snapshots, with 580 true
-positives and 381 false positives.
-
 ![Precision–recall curves for v1 and v2](images/v2_precision_recall.png)
 
+## Decision policy: review budgets, not the F1 threshold
+
+**Negative finding.** The calibrated F1 threshold chosen on the 80-seller
+September threshold cohort (0.3432) flagged **all 961** March holdout
+snapshots: 580 true positives, 381 false positives, 0 negatives. That is
+recall 1.0 at precision 0.6035, exactly prevalence, so the rule does no
+better than reviewing everyone. v1's threshold is also degenerate: its Platt
+mapping is the constant 0.6667 and its F1 threshold is 0.6667, so every seller
+would clear it. Both thresholds stay in the report and artifacts as recorded
+results. Neither is a usable decision rule.
+
 ![True positives and false positives at the v2 threshold](images/v2_operating_point.png)
+
+**Reported policy.** Each month, review the *k* highest-scoring sellers,
+where *k* is the review capacity. Ranking happens at the cutoff and uses only
+that cutoff's scores, so it needs no fitted threshold and no labels. On the
+March holdout ([report](../model_v2_report.json), `review_budgets`):
+
+| Budget *k* | v1 caught (precision / recall) | v2 caught (precision / recall) |
+| ---: | ---: | ---: |
+| 50 | 48 (0.960 / 0.083) | 44 (0.880 / 0.076) |
+| 100 | 92 (0.920 / 0.159) | 88 (0.880 / 0.152) |
+| 200 | 178 (0.890 / 0.307) | 175 (0.875 / 0.302) |
+
+These are single-cutoff counts on a holdout that earlier reports had
+already inspected. They carry no interval and are not a prospective estimate.
 
 ## Explanations and API
 
@@ -115,6 +139,17 @@ python scripts/promote_model.py --version 7
 ```
 
 The last command illustrates the gate's refusal for the recorded challenger.
+
+**Reproduction check (2026-12-02).** The four CSVs were re-extracted from the
+cached Kaggle v2 archive (SHA-256 `967e41e0…`). The CSV hashes match
+[the manifest](OLIST_SOURCE_MANIFEST.json), and package versions match the
+report. `train_v2.py --trials 40` then ran in a clean export of this branch.
+201 of 202 report values matched exactly, including the Optuna trial counts,
+best parameters, every AP, interval, Brier score, review-budget count, and the
+threshold confusion matrix. The only difference was p95 latency (3.62 ms
+recorded, 6.18 ms rerun), which is hardware-dependent and stays within the
+10 ms budget. Run training in a scratch copy: it appends to the registry and
+run log.
 Each fit and tuning trial is logged in
 [`experiments/seller-model-v2/runs.jsonl`](../experiments/seller-model-v2/runs.jsonl).
 The [registry](../experiments/model_registry.json) records the fitted
@@ -140,3 +175,7 @@ the API after a deployment.
   reviews unavailable for point-in-time features.
 - Thresholds and probabilities describe the historical label. The data
   supports no causal, intervention, prospective ranking, or savings claims.
+- The temporal API's `is_at_risk` field compares against the artifact's
+  recorded F1 threshold. For a v1 artifact this is true for every request.
+  Treat it as a demonstration field, and use the ranked score with a review
+  budget instead.
