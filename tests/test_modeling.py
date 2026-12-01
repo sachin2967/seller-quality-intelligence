@@ -16,6 +16,7 @@ from scripts.train_v2 import (
     select_threshold,
 )
 from src.evaluation.temporal import FEATURES
+from src.evaluation.validation import matured_training_rows
 from src.modeling.calibration import apply_platt, fit_platt
 from src.modeling.evaluation import (
     bootstrap_ci,
@@ -180,6 +181,31 @@ def test_development_windows_have_mature_and_seller_disjoint_evaluation():
     assert all(
         set(earlier.seller_id).isdisjoint(gate_sellers) for earlier, _ in windows
     )
+
+
+def test_no_development_row_comes_from_or_matures_after_the_holdout():
+    # Same 90-day schedule as the benchmark: the 2017-12-27 labels are still open
+    # at the 2018-03-27 holdout and must not reach tuning, calibration or the gate.
+    cutoffs = pd.date_range("2017-01-01", "2018-05-01", freq="90D")
+    holdout = pd.Timestamp("2018-03-27")
+    snapshot = pd.DataFrame(
+        [
+            {
+                "seller_id": f"seller-{seller}",
+                "cutoff": cutoff,
+                "outcome_observation_end": cutoff + pd.Timedelta(days=120),
+                "future_at_risk": (seller + i) % 2,
+            }
+            for i, cutoff in enumerate(cutoffs)
+            for seller in range(200)
+        ]
+    )
+    train = matured_training_rows(snapshot, holdout)
+    assert pd.Timestamp("2017-12-27") not in set(train.cutoff)
+    for earlier, cohorts in development_windows(train):
+        for rows in (earlier, *cohorts.values()):
+            assert (rows.cutoff < holdout).all()
+            assert (rows.outcome_observation_end <= holdout).all()
 
 
 def test_threshold_is_selected_in_calibrated_probability_space():
