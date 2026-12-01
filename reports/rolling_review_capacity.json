@@ -1,6 +1,6 @@
 {
   "scope": "exploratory retrospective Olist study; reused windows and repeated sellers",
-  "protocol": "Fixed model configurations, refitted with mature training labels before each cutoff; no tuning or threshold fitting; deterministic seller-ID tie order.",
+  "protocol": "Fixed model configurations, refitted with mature training labels before each cutoff. No tuning. The main policy reviews the top k sellers at each cutoff, with deterministic seller-ID tie order. Frozen budget thresholds are set on validation windows only.",
   "seed": 42,
   "fixed_review_budgets": [
     50,
@@ -10,13 +10,17 @@
   "windows": [
     {
       "cutoff": "2017-06-01",
+      "split": "validation",
+      "purchase_window_overlaps_march_holdout": false,
       "train_rows": 126,
       "latest_training_label_date": "2017-06-01",
       "eligibility": {
         "joined_future_purchase_sellers": 888,
         "without_observed_delivery_by_grace_end": 15,
         "observed_delivery_but_no_eligible_snapshot": 396,
-        "evaluated_sellers": 477
+        "evaluated_sellers": 477,
+        "future_purchase_sellers_all_order_statuses": 910,
+        "only_orders_removed_by_status_filter": 22
       },
       "positive_sellers": 281,
       "policies": {
@@ -89,17 +93,128 @@
             "recall_at_k": 0.4804270462633452
           }
         ]
+      },
+      "intervals_95": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.9,
+              1.0
+            ],
+            "recall_95": [
+              0.1553398058252427,
+              0.19085797432072768
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.82,
+              0.97
+            ],
+            "recall_95": [
+              0.2928269438616568,
+              0.35687732342007433
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.684875,
+              0.82
+            ],
+            "recall_95": [
+              0.48949494949494954,
+              0.5842707644855695
+            ]
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.6,
+              0.86
+            ],
+            "recall_95": [
+              0.1063790819109968,
+              0.1532911374216909
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.6,
+              0.79
+            ],
+            "recall_95": [
+              0.21332319391634982,
+              0.28316482105601026
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.595,
+              0.735
+            ],
+            "recall_95": [
+              0.42567392219208827,
+              0.5183892120280948
+            ]
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.42,
+              0.7
+            ],
+            "recall_95": [
+              0.07491826178189316,
+              0.12501088850174216
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.53,
+              0.74
+            ],
+            "recall_95": [
+              0.1877391178057181,
+              0.26937665763376384
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.61,
+              0.74
+            ],
+            "recall_95": [
+              0.4370629370629371,
+              0.5307692307692308
+            ]
+          }
+        ]
       }
     },
     {
       "cutoff": "2017-07-01",
+      "split": "validation",
+      "purchase_window_overlaps_march_holdout": false,
       "train_rows": 338,
       "latest_training_label_date": "2017-06-29",
       "eligibility": {
         "joined_future_purchase_sellers": 980,
         "without_observed_delivery_by_grace_end": 17,
         "observed_delivery_but_no_eligible_snapshot": 437,
-        "evaluated_sellers": 526
+        "evaluated_sellers": 526,
+        "future_purchase_sellers_all_order_statuses": 1001,
+        "only_orders_removed_by_status_filter": 21
       },
       "positive_sellers": 303,
       "policies": {
@@ -172,17 +287,128 @@
             "recall_at_k": 0.47854785478547857
           }
         ]
+      },
+      "intervals_95": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.9,
+              1.0
+            ],
+            "recall_95": [
+              0.14510919305214784,
+              0.17777777777777778
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.84975,
+              0.96
+            ],
+            "recall_95": [
+              0.2719533904470101,
+              0.33096148062753744
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.734875,
+              0.855
+            ],
+            "recall_95": [
+              0.4806380957021733,
+              0.575656786459169
+            ]
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.7,
+              0.92
+            ],
+            "recall_95": [
+              0.11549859714753331,
+              0.15699795440623085
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.69,
+              0.85
+            ],
+            "recall_95": [
+              0.22185725012996516,
+              0.28671391332681656
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.68,
+              0.805
+            ],
+            "recall_95": [
+              0.44108526768122197,
+              0.543560047305374
+            ]
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.38,
+              0.64
+            ],
+            "recall_95": [
+              0.06270745818272602,
+              0.10610932475884244
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.47,
+              0.69
+            ],
+            "recall_95": [
+              0.1592320497973364,
+              0.22931012222413497
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.645,
+              0.78
+            ],
+            "recall_95": [
+              0.42545637024693234,
+              0.5166694630872484
+            ]
+          }
+        ]
       }
     },
     {
       "cutoff": "2017-08-01",
+      "split": "validation",
+      "purchase_window_overlaps_march_holdout": false,
       "train_rows": 672,
       "latest_training_label_date": "2017-07-30",
       "eligibility": {
         "joined_future_purchase_sellers": 1068,
         "without_observed_delivery_by_grace_end": 15,
         "observed_delivery_but_no_eligible_snapshot": 488,
-        "evaluated_sellers": 565
+        "evaluated_sellers": 565,
+        "future_purchase_sellers_all_order_statuses": 1094,
+        "only_orders_removed_by_status_filter": 26
       },
       "positive_sellers": 342,
       "policies": {
@@ -255,17 +481,128 @@
             "recall_at_k": 0.42105263157894735
           }
         ]
+      },
+      "intervals_95": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.92,
+              1.0
+            ],
+            "recall_95": [
+              0.13192612137203166,
+              0.15822784810126583
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.87,
+              0.98
+            ],
+            "recall_95": [
+              0.24929840799703815,
+              0.2980148369842079
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.795,
+              0.915
+            ],
+            "recall_95": [
+              0.4689244580797666,
+              0.5389541318248893
+            ]
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.84,
+              0.98
+            ],
+            "recall_95": [
+              0.12054545105713518,
+              0.150603375038616
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.83,
+              0.95
+            ],
+            "recall_95": [
+              0.23733220338983052,
+              0.2880324499256538
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.785,
+              0.895
+            ],
+            "recall_95": [
+              0.45427688172043007,
+              0.5331282860147214
+            ]
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.36,
+              0.64
+            ],
+            "recall_95": [
+              0.05262774282645389,
+              0.09338054635460269
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.50975,
+              0.7002499999999997
+            ],
+            "recall_95": [
+              0.14745172713043747,
+              0.20588454784899032
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.65,
+              0.785125
+            ],
+            "recall_95": [
+              0.3767313019390582,
+              0.47115466101694914
+            ]
+          }
+        ]
       }
     },
     {
       "cutoff": "2017-09-01",
+      "split": "validation",
+      "purchase_window_overlaps_march_holdout": false,
       "train_rows": 1082,
       "latest_training_label_date": "2017-08-29",
       "eligibility": {
         "joined_future_purchase_sellers": 1208,
         "without_observed_delivery_by_grace_end": 22,
         "observed_delivery_but_no_eligible_snapshot": 548,
-        "evaluated_sellers": 638
+        "evaluated_sellers": 638,
+        "future_purchase_sellers_all_order_statuses": 1229,
+        "only_orders_removed_by_status_filter": 21
       },
       "positive_sellers": 408,
       "policies": {
@@ -338,17 +675,128 @@
             "recall_at_k": 0.36519607843137253
           }
         ]
+      },
+      "intervals_95": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.92,
+              1.0
+            ],
+            "recall_95": [
+              0.10888775510204081,
+              0.1306722513089005
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.9,
+              0.99
+            ],
+            "recall_95": [
+              0.21512934742035478,
+              0.2531977570266395
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.845,
+              0.930125
+            ],
+            "recall_95": [
+              0.4042540763571286,
+              0.4731491966185744
+            ]
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.82,
+              0.98
+            ],
+            "recall_95": [
+              0.09976754748858711,
+              0.12407547674211371
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.83,
+              0.95
+            ],
+            "recall_95": [
+              0.20094535030158417,
+              0.2421875
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.805,
+              0.9
+            ],
+            "recall_95": [
+              0.386472015748566,
+              0.4571526418786693
+            ]
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.34,
+              0.62
+            ],
+            "recall_95": [
+              0.04249882075471698,
+              0.07673743335872048
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.49,
+              0.69
+            ],
+            "recall_95": [
+              0.12050511508951407,
+              0.16981861505543666
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.68,
+              0.81
+            ],
+            "recall_95": [
+              0.32631999148392593,
+              0.4051984302105662
+            ]
+          }
+        ]
       }
     },
     {
       "cutoff": "2017-10-01",
+      "split": "validation",
+      "purchase_window_overlaps_march_holdout": false,
       "train_rows": 1559,
       "latest_training_label_date": "2017-09-29",
       "eligibility": {
         "joined_future_purchase_sellers": 1240,
         "without_observed_delivery_by_grace_end": 15,
         "observed_delivery_but_no_eligible_snapshot": 523,
-        "evaluated_sellers": 702
+        "evaluated_sellers": 702,
+        "future_purchase_sellers_all_order_statuses": 1261,
+        "only_orders_removed_by_status_filter": 21
       },
       "positive_sellers": 469,
       "policies": {
@@ -421,17 +869,128 @@
             "recall_at_k": 0.326226012793177
           }
         ]
+      },
+      "intervals_95": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.96,
+              1.0
+            ],
+            "recall_95": [
+              0.09815650186454951,
+              0.11441647597254005
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.94,
+              1.0
+            ],
+            "recall_95": [
+              0.19381096939815004,
+              0.22500563063063064
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.855,
+              0.95
+            ],
+            "recall_95": [
+              0.36206724137931035,
+              0.4137187213915166
+            ]
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.92,
+              1.0
+            ],
+            "recall_95": [
+              0.096,
+              0.11290322580645161
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.92,
+              0.99
+            ],
+            "recall_95": [
+              0.19077302358809495,
+              0.22172566967290347
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.875,
+              0.955
+            ],
+            "recall_95": [
+              0.36610606694560666,
+              0.42191668376769953
+            ]
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.38,
+              0.72
+            ],
+            "recall_95": [
+              0.04121318836310401,
+              0.07526881720430108
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.57,
+              0.76
+            ],
+            "recall_95": [
+              0.11999785867237688,
+              0.16198829093672507
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.695,
+              0.82
+            ],
+            "recall_95": [
+              0.2942341336428592,
+              0.3571471394313121
+            ]
+          }
+        ]
       }
     },
     {
       "cutoff": "2017-11-01",
+      "split": "test",
+      "purchase_window_overlaps_march_holdout": false,
       "train_rows": 2085,
       "latest_training_label_date": "2017-10-29",
       "eligibility": {
         "joined_future_purchase_sellers": 1318,
         "without_observed_delivery_by_grace_end": 17,
         "observed_delivery_but_no_eligible_snapshot": 543,
-        "evaluated_sellers": 758
+        "evaluated_sellers": 758,
+        "future_purchase_sellers_all_order_statuses": 1341,
+        "only_orders_removed_by_status_filter": 23
       },
       "positive_sellers": 522,
       "policies": {
@@ -504,17 +1063,128 @@
             "recall_at_k": 0.3045977011494253
           }
         ]
+      },
+      "intervals_95": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.94,
+              1.0
+            ],
+            "recall_95": [
+              0.08880994671403197,
+              0.1022547269435784
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.92,
+              0.99
+            ],
+            "recall_95": [
+              0.1712191699896618,
+              0.19797979797979798
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.865,
+              0.95
+            ],
+            "recall_95": [
+              0.32835750889081794,
+              0.3745045012775509
+            ]
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.9,
+              1.0
+            ],
+            "recall_95": [
+              0.08604155101872983,
+              0.1016260162601626
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.93,
+              1.0
+            ],
+            "recall_95": [
+              0.17209998831229545,
+              0.2
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.88,
+              0.955
+            ],
+            "recall_95": [
+              0.3296698237305972,
+              0.3769613455565416
+            ]
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.47950000000000004,
+              0.76
+            ],
+            "recall_95": [
+              0.044606609478475334,
+              0.07170863190750429
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.61,
+              0.79
+            ],
+            "recall_95": [
+              0.11785830354241145,
+              0.15418504901960783
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.73,
+              0.85
+            ],
+            "recall_95": [
+              0.2780621581505053,
+              0.3319506326100265
+            ]
+          }
+        ]
       }
     },
     {
       "cutoff": "2017-12-01",
+      "split": "test",
+      "purchase_window_overlaps_march_holdout": false,
       "train_rows": 2650,
       "latest_training_label_date": "2017-11-29",
       "eligibility": {
         "joined_future_purchase_sellers": 1332,
         "without_observed_delivery_by_grace_end": 22,
         "observed_delivery_but_no_eligible_snapshot": 507,
-        "evaluated_sellers": 803
+        "evaluated_sellers": 803,
+        "future_purchase_sellers_all_order_statuses": 1349,
+        "only_orders_removed_by_status_filter": 17
       },
       "positive_sellers": 533,
       "policies": {
@@ -587,17 +1257,128 @@
             "recall_at_k": 0.2570356472795497
           }
         ]
+      },
+      "intervals_95": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.94,
+              1.0
+            ],
+            "recall_95": [
+              0.0855612431630101,
+              0.09900990099009901
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.9,
+              0.99
+            ],
+            "recall_95": [
+              0.16457846180009353,
+              0.19096895737039474
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.82,
+              0.925
+            ],
+            "recall_95": [
+              0.3078150162031054,
+              0.35119449806949804
+            ]
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.88,
+              1.0
+            ],
+            "recall_95": [
+              0.08021219913698216,
+              0.09652509652509653
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.88,
+              0.98
+            ],
+            "recall_95": [
+              0.16215863075619175,
+              0.18893242471599447
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.83,
+              0.93
+            ],
+            "recall_95": [
+              0.3111923611782714,
+              0.35490196078431374
+            ]
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.36,
+              0.6404999999999995
+            ],
+            "recall_95": [
+              0.03441535652913536,
+              0.0614225352649057
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.49,
+              0.69
+            ],
+            "recall_95": [
+              0.09229885057471265,
+              0.12877301688921408
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.615,
+              0.75
+            ],
+            "recall_95": [
+              0.23133604160344304,
+              0.2837321428571428
+            ]
+          }
+        ]
       }
     },
     {
       "cutoff": "2018-01-01",
+      "split": "test",
+      "purchase_window_overlaps_march_holdout": true,
       "train_rows": 3288,
       "latest_training_label_date": "2017-12-30",
       "eligibility": {
         "joined_future_purchase_sellers": 1370,
         "without_observed_delivery_by_grace_end": 21,
         "observed_delivery_but_no_eligible_snapshot": 478,
-        "evaluated_sellers": 871
+        "evaluated_sellers": 871,
+        "future_purchase_sellers_all_order_statuses": 1383,
+        "only_orders_removed_by_status_filter": 13
       },
       "positive_sellers": 640,
       "policies": {
@@ -670,17 +1451,128 @@
             "recall_at_k": 0.2390625
           }
         ]
+      },
+      "intervals_95": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "precision_95": [
+              1.0,
+              1.0
+            ],
+            "recall_95": [
+              0.07418397626112759,
+              0.08264804882053528
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.93,
+              1.0
+            ],
+            "recall_95": [
+              0.14285714285714285,
+              0.16139897260743352
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.904875,
+              0.97
+            ],
+            "recall_95": [
+              0.27826962700760777,
+              0.31181337651663305
+            ]
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.86,
+              1.0
+            ],
+            "recall_95": [
+              0.0662557781201849,
+              0.08019790990744852
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.91,
+              0.99
+            ],
+            "recall_95": [
+              0.13953315851217998,
+              0.15939658107188015
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.885,
+              0.96
+            ],
+            "recall_95": [
+              0.27338884937569147,
+              0.307441277065783
+            ]
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.48,
+              0.78
+            ],
+            "recall_95": [
+              0.03797372313247921,
+              0.060359206359628076
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.55,
+              0.74
+            ],
+            "recall_95": [
+              0.08587536900243507,
+              0.11697001296925935
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.7,
+              0.82
+            ],
+            "recall_95": [
+              0.21859619123047017,
+              0.2587902352977906
+            ]
+          }
+        ]
       }
     },
     {
       "cutoff": "2018-02-01",
+      "split": "test",
+      "purchase_window_overlaps_march_holdout": true,
       "train_rows": 3990,
       "latest_training_label_date": "2018-01-29",
       "eligibility": {
         "joined_future_purchase_sellers": 1492,
         "without_observed_delivery_by_grace_end": 28,
         "observed_delivery_but_no_eligible_snapshot": 548,
-        "evaluated_sellers": 916
+        "evaluated_sellers": 916,
+        "future_purchase_sellers_all_order_statuses": 1505,
+        "only_orders_removed_by_status_filter": 13
       },
       "positive_sellers": 672,
       "policies": {
@@ -753,17 +1645,128 @@
             "recall_at_k": 0.21279761904761904
           }
         ]
+      },
+      "intervals_95": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.94,
+              1.0
+            ],
+            "recall_95": [
+              0.06831233610516872,
+              0.07751968648807771
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.93,
+              1.0
+            ],
+            "recall_95": [
+              0.13669289477238955,
+              0.1540880503144654
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.92,
+              0.9851249999999999
+            ],
+            "recall_95": [
+              0.2705382436260623,
+              0.30200467393887137
+            ]
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "precision_95": [
+              1.0,
+              1.0
+            ],
+            "recall_95": [
+              0.07052186177715092,
+              0.07874015748031496
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.92,
+              1.0
+            ],
+            "recall_95": [
+              0.13477842809364549,
+              0.153125
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.915,
+              0.98
+            ],
+            "recall_95": [
+              0.2669467720434203,
+              0.2993952175381408
+            ]
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.42,
+              0.72
+            ],
+            "recall_95": [
+              0.031894729603543996,
+              0.05421686746987952
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.5,
+              0.7
+            ],
+            "recall_95": [
+              0.0744047619047619,
+              0.10436263056624519
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.645,
+              0.775125
+            ],
+            "recall_95": [
+              0.19294536444313393,
+              0.2310216436852576
+            ]
+          }
+        ]
       }
     },
     {
       "cutoff": "2018-03-01",
+      "split": "test",
+      "purchase_window_overlaps_march_holdout": true,
       "train_rows": 4748,
       "latest_training_label_date": "2018-03-01",
       "eligibility": {
         "joined_future_purchase_sellers": 1559,
         "without_observed_delivery_by_grace_end": 18,
         "observed_delivery_but_no_eligible_snapshot": 590,
-        "evaluated_sellers": 951
+        "evaluated_sellers": 951,
+        "future_purchase_sellers_all_order_statuses": 1572,
+        "only_orders_removed_by_status_filter": 13
       },
       "positive_sellers": 669,
       "policies": {
@@ -836,17 +1839,128 @@
             "recall_at_k": 0.19730941704035873
           }
         ]
+      },
+      "intervals_95": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.86,
+              1.0
+            ],
+            "recall_95": [
+              0.06412117040761767,
+              0.07608737012772153
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.89,
+              0.98
+            ],
+            "recall_95": [
+              0.13030746705710103,
+              0.1498442825172234
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.905,
+              0.97
+            ],
+            "recall_95": [
+              0.2659842324109508,
+              0.2971698113207547
+            ]
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.86,
+              1.0
+            ],
+            "recall_95": [
+              0.06441800331343957,
+              0.07632671587594499
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.87,
+              0.97
+            ],
+            "recall_95": [
+              0.1282051282051282,
+              0.14792125676214066
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.88,
+              0.96
+            ],
+            "recall_95": [
+              0.2596211817747058,
+              0.29148251348551424
+            ]
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.32,
+              0.6
+            ],
+            "recall_95": [
+              0.024420715778474402,
+              0.044647342128505185
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.45,
+              0.65
+            ],
+            "recall_95": [
+              0.066968315280875,
+              0.09642571468113503
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.585,
+              0.73
+            ],
+            "recall_95": [
+              0.17574699446170472,
+              0.21829248247840208
+            ]
+          }
+        ]
       }
     },
     {
       "cutoff": "2018-04-01",
+      "split": "test",
+      "purchase_window_overlaps_march_holdout": true,
       "train_rows": 5551,
       "latest_training_label_date": "2018-03-31",
       "eligibility": {
         "joined_future_purchase_sellers": 1667,
         "without_observed_delivery_by_grace_end": 21,
         "observed_delivery_but_no_eligible_snapshot": 672,
-        "evaluated_sellers": 974
+        "evaluated_sellers": 974,
+        "future_purchase_sellers_all_order_statuses": 1674,
+        "only_orders_removed_by_status_filter": 7
       },
       "positive_sellers": 573,
       "policies": {
@@ -917,6 +2031,113 @@
             "positive_sellers_caught": 106,
             "precision_at_k": 0.53,
             "recall_at_k": 0.1849912739965096
+          }
+        ]
+      },
+      "intervals_95": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.98,
+              1.0
+            ],
+            "recall_95": [
+              0.08210180623973727,
+              0.09259688723974438
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.88,
+              0.99
+            ],
+            "recall_95": [
+              0.15256977822750653,
+              0.17604638283031177
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.825,
+              0.92
+            ],
+            "recall_95": [
+              0.2862063294010889,
+              0.3280752521721762
+            ]
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.86,
+              1.0
+            ],
+            "recall_95": [
+              0.07432286561172571,
+              0.08912887899330059
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.83,
+              0.97
+            ],
+            "recall_95": [
+              0.14432945933173472,
+              0.17095888123768027
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.794875,
+              0.9
+            ],
+            "recall_95": [
+              0.27550769488123117,
+              0.3166725352112676
+            ]
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "precision_95": [
+              0.24,
+              0.54
+            ],
+            "recall_95": [
+              0.02142857142857143,
+              0.04721923609654964
+            ]
+          },
+          {
+            "budget": 100,
+            "precision_95": [
+              0.35,
+              0.56
+            ],
+            "recall_95": [
+              0.061081006137967984,
+              0.09612547570757941
+            ]
+          },
+          {
+            "budget": 200,
+            "precision_95": [
+              0.465,
+              0.61
+            ],
+            "recall_95": [
+              0.16474317736201585,
+              0.21187481415402912
+            ]
           }
         ]
       }
@@ -1020,11 +2241,831 @@
       }
     }
   },
+  "window_split": {
+    "rule": "Validation windows have cutoffs up to 2017-10-01 and observe all outcomes before the 2018-03-27 holdout cutoff. Later windows are test windows.",
+    "validation_cutoffs": [
+      "2017-06-01",
+      "2017-07-01",
+      "2017-08-01",
+      "2017-09-01",
+      "2017-10-01"
+    ],
+    "test_cutoffs": [
+      "2017-11-01",
+      "2017-12-01",
+      "2018-01-01",
+      "2018-02-01",
+      "2018-03-01",
+      "2018-04-01"
+    ]
+  },
+  "uncertainty": {
+    "method": "Percentile bootstrap that resamples sellers. Each replicate's seller draw is shared by every window, so a seller repeated across months keeps one multiplicity. Intervals are for the equal-weight monthly mean.",
+    "resampling": {
+      "unit": "seller",
+      "shared_across_windows": true,
+      "replicates": 1000,
+      "seed": 42,
+      "unique_sellers": 1367,
+      "sellers_in_more_than_one_window": 1220,
+      "mean_windows_per_seller": 5.984637893196782
+    },
+    "naive_comparison": "Independent seller draws per window. This treats repeated sellers as new evidence, and is shown only to compare interval widths.",
+    "by_budget": {
+      "50": {
+        "v1_logistic": {
+          "mean_precision": 0.9836363636363636,
+          "mean_recall": 0.10924682411502792,
+          "mean_precision_95": [
+            0.9563181818181817,
+            0.9963636363636365
+          ],
+          "mean_recall_95": [
+            0.10347892082294642,
+            0.11526345548691783
+          ],
+          "naive_mean_precision_95": [
+            0.9672727272727272,
+            0.9927272727272727
+          ],
+          "per_window_precision": {
+            "min": 0.94,
+            "median": 0.98,
+            "max": 1.0
+          },
+          "per_window_recall": {
+            "min": 0.07025411061285501,
+            "median": 0.09578544061302682,
+            "max": 0.1708185053380783
+          }
+        },
+        "default_lightgbm": {
+          "mean_precision": 0.92,
+          "mean_recall": 0.10005057203229493,
+          "mean_precision_95": [
+            0.8872727272727274,
+            0.9436818181818183
+          ],
+          "mean_recall_95": [
+            0.09453061825481204,
+            0.10579948067024628
+          ],
+          "v1_logistic_minus_policy_mean_precision_95": [
+            0.03449999999999989,
+            0.09090909090909094
+          ],
+          "share_of_replicates_v1_logistic_higher": 1.0,
+          "naive_mean_precision_95": [
+            0.8945454545454545,
+            0.9418181818181818
+          ],
+          "per_window_precision": {
+            "min": 0.72,
+            "median": 0.94,
+            "max": 1.0
+          },
+          "per_window_recall": {
+            "min": 0.07174887892376682,
+            "median": 0.09386973180076628,
+            "max": 0.13861386138613863
+          }
+        },
+        "historical_late_rate": {
+          "mean_precision": 0.5254545454545455,
+          "mean_recall": 0.05829170378681104,
+          "mean_precision_95": [
+            0.4581363636363637,
+            0.5890909090909091
+          ],
+          "mean_recall_95": [
+            0.050682523390617004,
+            0.06574076461780906
+          ],
+          "v1_logistic_minus_policy_mean_precision_95": [
+            0.38909090909090904,
+            0.5236818181818184
+          ],
+          "share_of_replicates_v1_logistic_higher": 1.0,
+          "naive_mean_precision_95": [
+            0.48181818181818187,
+            0.570909090909091
+          ],
+          "per_window_precision": {
+            "min": 0.36,
+            "median": 0.52,
+            "max": 0.64
+          },
+          "per_window_recall": {
+            "min": 0.031413612565445025,
+            "median": 0.05938697318007663,
+            "max": 0.09608540925266904
+          }
+        }
+      },
+      "100": {
+        "v1_logistic": {
+          "mean_precision": 0.95,
+          "mean_recall": 0.21016876629443715,
+          "mean_precision_95": [
+            0.9181818181818181,
+            0.9672954545454545
+          ],
+          "mean_recall_95": [
+            0.1990788375264368,
+            0.21951395656934986
+          ],
+          "naive_mean_precision_95": [
+            0.9290909090909093,
+            0.9590909090909091
+          ],
+          "per_window_precision": {
+            "min": 0.92,
+            "median": 0.95,
+            "max": 0.98
+          },
+          "per_window_recall": {
+            "min": 0.14050822122571002,
+            "median": 0.1839080459770115,
+            "max": 0.3274021352313167
+          }
+        },
+        "default_lightgbm": {
+          "mean_precision": 0.9,
+          "mean_recall": 0.19488029341443286,
+          "mean_precision_95": [
+            0.8699999999999999,
+            0.92
+          ],
+          "mean_recall_95": [
+            0.1851593543583749,
+            0.20508052437395002
+          ],
+          "v1_logistic_minus_policy_mean_precision_95": [
+            0.02727272727272733,
+            0.07093181818181828
+          ],
+          "share_of_replicates_v1_logistic_higher": 1.0,
+          "naive_mean_precision_95": [
+            0.8781818181818182,
+            0.9136363636363637
+          ],
+          "per_window_precision": {
+            "min": 0.69,
+            "median": 0.92,
+            "max": 0.97
+          },
+          "per_window_recall": {
+            "min": 0.1375186846038864,
+            "median": 0.18582375478927204,
+            "max": 0.2631578947368421
+          }
+        },
+        "historical_late_rate": {
+          "mean_precision": 0.6027272727272728,
+          "mean_recall": 0.13485799046174995,
+          "mean_precision_95": [
+            0.5527045454545454,
+            0.6536590909090908
+          ],
+          "mean_recall_95": [
+            0.12229796393575998,
+            0.1469441170254669
+          ],
+          "v1_logistic_minus_policy_mean_precision_95": [
+            0.2936136363636363,
+            0.4009090909090909
+          ],
+          "share_of_replicates_v1_logistic_higher": 1.0,
+          "naive_mean_precision_95": [
+            0.5718181818181818,
+            0.6318181818181818
+          ],
+          "per_window_precision": {
+            "min": 0.45,
+            "median": 0.6,
+            "max": 0.71
+          },
+          "per_window_recall": {
+            "min": 0.07853403141361257,
+            "median": 0.1360153256704981,
+            "max": 0.2277580071174377
+          }
+        }
+      },
+      "200": {
+        "v1_logistic": {
+          "mean_precision": 0.8813636363636363,
+          "mean_recall": 0.3836457050774933,
+          "mean_precision_95": [
+            0.8531818181818182,
+            0.9081818181818181
+          ],
+          "mean_recall_95": [
+            0.3698118382766795,
+            0.4013704390259196
+          ],
+          "naive_mean_precision_95": [
+            0.8677272727272727,
+            0.8963750000000001
+          ],
+          "per_window_precision": {
+            "min": 0.745,
+            "median": 0.89,
+            "max": 0.955
+          },
+          "per_window_recall": {
+            "min": 0.28101644245142005,
+            "median": 0.3486590038314176,
+            "max": 0.5302491103202847
+          }
+        },
+        "default_lightgbm": {
+          "mean_precision": 0.8622727272727273,
+          "mean_recall": 0.3729490912415291,
+          "mean_precision_95": [
+            0.8363636363636363,
+            0.8827272727272727
+          ],
+          "mean_recall_95": [
+            0.35679801019479307,
+            0.38918954145879375
+          ],
+          "v1_logistic_minus_policy_mean_precision_95": [
+            0.005454545454545487,
+            0.038181818181818206
+          ],
+          "share_of_replicates_v1_logistic_higher": 0.997,
+          "naive_mean_precision_95": [
+            0.8454545454545456,
+            0.8745454545454546
+          ],
+          "per_window_precision": {
+            "min": 0.665,
+            "median": 0.89,
+            "max": 0.95
+          },
+          "per_window_recall": {
+            "min": 0.273542600896861,
+            "median": 0.3524904214559387,
+            "max": 0.49707602339181284
+          }
+        },
+        "historical_late_rate": {
+          "mean_precision": 0.7072727272727273,
+          "mean_recall": 0.3152039802150712,
+          "mean_precision_95": [
+            0.6713636363636364,
+            0.7381931818181819
+          ],
+          "mean_recall_95": [
+            0.2958564544552088,
+            0.33337428630270205
+          ],
+          "v1_logistic_minus_policy_mean_precision_95": [
+            0.1431818181818183,
+            0.21092045454545466
+          ],
+          "share_of_replicates_v1_logistic_higher": 1.0,
+          "naive_mean_precision_95": [
+            0.6849886363636364,
+            0.7268181818181817
+          ],
+          "per_window_precision": {
+            "min": 0.53,
+            "median": 0.72,
+            "max": 0.795
+          },
+          "per_window_recall": {
+            "min": 0.1849912739965096,
+            "median": 0.3045977011494253,
+            "max": 0.4804270462633452
+          }
+        }
+      }
+    }
+  },
+  "frozen_budget_thresholds": {
+    "rule": "For each policy and budget k, the cutoff is the median over validation windows of the k-th highest seller score. It uses scores only, never labels, and is applied unchanged to every test window.",
+    "thresholds": {
+      "v1_logistic": {
+        "50": 0.999631834941675,
+        "100": 0.9822382296123463,
+        "200": 0.7624894668345409
+      },
+      "default_lightgbm": {
+        "50": 0.9965512967788813,
+        "100": 0.9918934911029105,
+        "200": 0.9596607024777312
+      },
+      "historical_late_rate": {
+        "50": 0.125,
+        "100": 0.07017543859649122,
+        "200": 0.025
+      }
+    },
+    "test_windows": {
+      "v1_logistic": {
+        "50": {
+          "per_window": [
+            {
+              "cutoff": "2017-11-01",
+              "reviews": 54,
+              "positive_sellers_caught": 54,
+              "precision": 1.0,
+              "recall": 0.10344827586206896
+            },
+            {
+              "cutoff": "2017-12-01",
+              "reviews": 62,
+              "positive_sellers_caught": 60,
+              "precision": 0.967741935483871,
+              "recall": 0.1125703564727955
+            },
+            {
+              "cutoff": "2018-01-01",
+              "reviews": 64,
+              "positive_sellers_caught": 64,
+              "precision": 1.0,
+              "recall": 0.1
+            },
+            {
+              "cutoff": "2018-02-01",
+              "reviews": 69,
+              "positive_sellers_caught": 68,
+              "precision": 0.9855072463768116,
+              "recall": 0.10119047619047619
+            },
+            {
+              "cutoff": "2018-03-01",
+              "reviews": 70,
+              "positive_sellers_caught": 65,
+              "precision": 0.9285714285714286,
+              "recall": 0.09715994020926756
+            },
+            {
+              "cutoff": "2018-04-01",
+              "reviews": 62,
+              "positive_sellers_caught": 62,
+              "precision": 1.0,
+              "recall": 0.1082024432809773
+            }
+          ],
+          "mean_reviews": 63.5,
+          "min_reviews": 54,
+          "max_reviews": 70,
+          "windows_over_budget": 6,
+          "mean_precision": 0.9803034350720186,
+          "mean_recall": 0.10376191533593092,
+          "top_k_mean_precision_same_windows": 0.9833333333333333,
+          "top_k_mean_recall_same_windows": 0.08271228509711313
+        },
+        "100": {
+          "per_window": [
+            {
+              "cutoff": "2017-11-01",
+              "reviews": 95,
+              "positive_sellers_caught": 91,
+              "precision": 0.9578947368421052,
+              "recall": 0.1743295019157088
+            },
+            {
+              "cutoff": "2017-12-01",
+              "reviews": 96,
+              "positive_sellers_caught": 91,
+              "precision": 0.9479166666666666,
+              "recall": 0.17073170731707318
+            },
+            {
+              "cutoff": "2018-01-01",
+              "reviews": 105,
+              "positive_sellers_caught": 101,
+              "precision": 0.9619047619047619,
+              "recall": 0.1578125
+            },
+            {
+              "cutoff": "2018-02-01",
+              "reviews": 114,
+              "positive_sellers_caught": 110,
+              "precision": 0.9649122807017544,
+              "recall": 0.1636904761904762
+            },
+            {
+              "cutoff": "2018-03-01",
+              "reviews": 117,
+              "positive_sellers_caught": 110,
+              "precision": 0.9401709401709402,
+              "recall": 0.16442451420029897
+            },
+            {
+              "cutoff": "2018-04-01",
+              "reviews": 116,
+              "positive_sellers_caught": 108,
+              "precision": 0.9310344827586207,
+              "recall": 0.18848167539267016
+            }
+          ],
+          "mean_reviews": 107.16666666666667,
+          "min_reviews": 95,
+          "max_reviews": 117,
+          "windows_over_budget": 4,
+          "mean_precision": 0.9506389781741416,
+          "mean_recall": 0.16991172916937122,
+          "top_k_mean_precision_same_windows": 0.9566666666666667,
+          "top_k_mean_recall_same_windows": 0.16069529477768313
+        },
+        "200": {
+          "per_window": [
+            {
+              "cutoff": "2017-11-01",
+              "reviews": 200,
+              "positive_sellers_caught": 182,
+              "precision": 0.91,
+              "recall": 0.3486590038314176
+            },
+            {
+              "cutoff": "2017-12-01",
+              "reviews": 202,
+              "positive_sellers_caught": 178,
+              "precision": 0.8811881188118812,
+              "recall": 0.3339587242026266
+            },
+            {
+              "cutoff": "2018-01-01",
+              "reviews": 221,
+              "positive_sellers_caught": 208,
+              "precision": 0.9411764705882353,
+              "recall": 0.325
+            },
+            {
+              "cutoff": "2018-02-01",
+              "reviews": 248,
+              "positive_sellers_caught": 237,
+              "precision": 0.9556451612903226,
+              "recall": 0.35267857142857145
+            },
+            {
+              "cutoff": "2018-03-01",
+              "reviews": 257,
+              "positive_sellers_caught": 241,
+              "precision": 0.9377431906614786,
+              "recall": 0.3602391629297459
+            },
+            {
+              "cutoff": "2018-04-01",
+              "reviews": 262,
+              "positive_sellers_caught": 224,
+              "precision": 0.8549618320610687,
+              "recall": 0.39092495636998253
+            }
+          ],
+          "mean_reviews": 231.66666666666666,
+          "min_reviews": 200,
+          "max_reviews": 262,
+          "windows_over_budget": 5,
+          "mean_precision": 0.9134524622354977,
+          "mean_recall": 0.351910069793724,
+          "top_k_mean_precision_same_windows": 0.9183333333333333,
+          "top_k_mean_recall_same_windows": 0.307762639768004
+        }
+      },
+      "default_lightgbm": {
+        "50": {
+          "per_window": [
+            {
+              "cutoff": "2017-11-01",
+              "reviews": 77,
+              "positive_sellers_caught": 74,
+              "precision": 0.961038961038961,
+              "recall": 0.1417624521072797
+            },
+            {
+              "cutoff": "2017-12-01",
+              "reviews": 57,
+              "positive_sellers_caught": 54,
+              "precision": 0.9473684210526315,
+              "recall": 0.10131332082551595
+            },
+            {
+              "cutoff": "2018-01-01",
+              "reviews": 28,
+              "positive_sellers_caught": 27,
+              "precision": 0.9642857142857143,
+              "recall": 0.0421875
+            },
+            {
+              "cutoff": "2018-02-01",
+              "reviews": 44,
+              "positive_sellers_caught": 44,
+              "precision": 1.0,
+              "recall": 0.06547619047619048
+            },
+            {
+              "cutoff": "2018-03-01",
+              "reviews": 50,
+              "positive_sellers_caught": 48,
+              "precision": 0.96,
+              "recall": 0.07174887892376682
+            },
+            {
+              "cutoff": "2018-04-01",
+              "reviews": 27,
+              "positive_sellers_caught": 26,
+              "precision": 0.9629629629629629,
+              "recall": 0.04537521815008726
+            }
+          ],
+          "mean_reviews": 47.166666666666664,
+          "min_reviews": 27,
+          "max_reviews": 77,
+          "windows_over_budget": 2,
+          "mean_precision": 0.9659426765567116,
+          "mean_recall": 0.07797726008047337,
+          "top_k_mean_precision_same_windows": 0.9566666666666667,
+          "top_k_mean_recall_same_windows": 0.0803504863349041
+        },
+        "100": {
+          "per_window": [
+            {
+              "cutoff": "2017-11-01",
+              "reviews": 122,
+              "positive_sellers_caught": 118,
+              "precision": 0.9672131147540983,
+              "recall": 0.2260536398467433
+            },
+            {
+              "cutoff": "2017-12-01",
+              "reviews": 98,
+              "positive_sellers_caught": 92,
+              "precision": 0.9387755102040817,
+              "recall": 0.1726078799249531
+            },
+            {
+              "cutoff": "2018-01-01",
+              "reviews": 83,
+              "positive_sellers_caught": 79,
+              "precision": 0.9518072289156626,
+              "recall": 0.1234375
+            },
+            {
+              "cutoff": "2018-02-01",
+              "reviews": 106,
+              "positive_sellers_caught": 102,
+              "precision": 0.9622641509433962,
+              "recall": 0.15178571428571427
+            },
+            {
+              "cutoff": "2018-03-01",
+              "reviews": 120,
+              "positive_sellers_caught": 111,
+              "precision": 0.925,
+              "recall": 0.16591928251121077
+            },
+            {
+              "cutoff": "2018-04-01",
+              "reviews": 63,
+              "positive_sellers_caught": 60,
+              "precision": 0.9523809523809523,
+              "recall": 0.10471204188481675
+            }
+          ],
+          "mean_reviews": 98.66666666666667,
+          "min_reviews": 63,
+          "max_reviews": 122,
+          "windows_over_budget": 3,
+          "mean_precision": 0.9495734928663652,
+          "mean_recall": 0.15741934307557304,
+          "top_k_mean_precision_same_windows": 0.945,
+          "top_k_mean_recall_same_windows": 0.15885304526906666
+        },
+        "200": {
+          "per_window": [
+            {
+              "cutoff": "2017-11-01",
+              "reviews": 187,
+              "positive_sellers_caught": 172,
+              "precision": 0.9197860962566845,
+              "recall": 0.32950191570881227
+            },
+            {
+              "cutoff": "2017-12-01",
+              "reviews": 192,
+              "positive_sellers_caught": 171,
+              "precision": 0.890625,
+              "recall": 0.32082551594746717
+            },
+            {
+              "cutoff": "2018-01-01",
+              "reviews": 195,
+              "positive_sellers_caught": 182,
+              "precision": 0.9333333333333333,
+              "recall": 0.284375
+            },
+            {
+              "cutoff": "2018-02-01",
+              "reviews": 200,
+              "positive_sellers_caught": 190,
+              "precision": 0.95,
+              "recall": 0.28273809523809523
+            },
+            {
+              "cutoff": "2018-03-01",
+              "reviews": 227,
+              "positive_sellers_caught": 208,
+              "precision": 0.9162995594713657,
+              "recall": 0.3109118086696562
+            },
+            {
+              "cutoff": "2018-04-01",
+              "reviews": 201,
+              "positive_sellers_caught": 169,
+              "precision": 0.8407960199004975,
+              "recall": 0.2949389179755672
+            }
+          ],
+          "mean_reviews": 200.33333333333334,
+          "min_reviews": 187,
+          "max_reviews": 227,
+          "windows_over_budget": 2,
+          "mean_precision": 0.9084733348269801,
+          "mean_recall": 0.303881875589933,
+          "top_k_mean_precision_same_windows": 0.9075,
+          "top_k_mean_recall_same_windows": 0.30445520996151476
+        }
+      },
+      "historical_late_rate": {
+        "50": {
+          "per_window": [
+            {
+              "cutoff": "2017-11-01",
+              "reviews": 69,
+              "positive_sellers_caught": 44,
+              "precision": 0.6376811594202898,
+              "recall": 0.0842911877394636
+            },
+            {
+              "cutoff": "2017-12-01",
+              "reviews": 76,
+              "positive_sellers_caught": 40,
+              "precision": 0.5263157894736842,
+              "recall": 0.075046904315197
+            },
+            {
+              "cutoff": "2018-01-01",
+              "reviews": 110,
+              "positive_sellers_caught": 73,
+              "precision": 0.6636363636363637,
+              "recall": 0.1140625
+            },
+            {
+              "cutoff": "2018-02-01",
+              "reviews": 122,
+              "positive_sellers_caught": 76,
+              "precision": 0.6229508196721312,
+              "recall": 0.1130952380952381
+            },
+            {
+              "cutoff": "2018-03-01",
+              "reviews": 135,
+              "positive_sellers_caught": 77,
+              "precision": 0.5703703703703704,
+              "recall": 0.11509715994020926
+            },
+            {
+              "cutoff": "2018-04-01",
+              "reviews": 197,
+              "positive_sellers_caught": 104,
+              "precision": 0.5279187817258884,
+              "recall": 0.18150087260034903
+            }
+          ],
+          "mean_reviews": 118.16666666666667,
+          "min_reviews": 69,
+          "max_reviews": 197,
+          "windows_over_budget": 6,
+          "mean_precision": 0.5914788807164546,
+          "mean_recall": 0.11384897711507616,
+          "top_k_mean_precision_same_windows": 0.5266666666666666,
+          "top_k_mean_recall_same_windows": 0.04420655566637555
+        },
+        "100": {
+          "per_window": [
+            {
+              "cutoff": "2017-11-01",
+              "reviews": 124,
+              "positive_sellers_caught": 92,
+              "precision": 0.7419354838709677,
+              "recall": 0.17624521072796934
+            },
+            {
+              "cutoff": "2017-12-01",
+              "reviews": 132,
+              "positive_sellers_caught": 82,
+              "precision": 0.6212121212121212,
+              "recall": 0.15384615384615385
+            },
+            {
+              "cutoff": "2018-01-01",
+              "reviews": 204,
+              "positive_sellers_caught": 156,
+              "precision": 0.7647058823529411,
+              "recall": 0.24375
+            },
+            {
+              "cutoff": "2018-02-01",
+              "reviews": 250,
+              "positive_sellers_caught": 185,
+              "precision": 0.74,
+              "recall": 0.27529761904761907
+            },
+            {
+              "cutoff": "2018-03-01",
+              "reviews": 270,
+              "positive_sellers_caught": 189,
+              "precision": 0.7,
+              "recall": 0.2825112107623318
+            },
+            {
+              "cutoff": "2018-04-01",
+              "reviews": 362,
+              "positive_sellers_caught": 224,
+              "precision": 0.6187845303867403,
+              "recall": 0.39092495636998253
+            }
+          ],
+          "mean_reviews": 223.66666666666666,
+          "min_reviews": 124,
+          "max_reviews": 362,
+          "windows_over_budget": 6,
+          "mean_precision": 0.6977730029704617,
+          "mean_recall": 0.2537625251256761,
+          "top_k_mean_precision_same_windows": 0.59,
+          "top_k_mean_recall_same_windows": 0.09954417551380851
+        },
+        "200": {
+          "per_window": [
+            {
+              "cutoff": "2017-11-01",
+              "reviews": 269,
+              "positive_sellers_caught": 216,
+              "precision": 0.8029739776951673,
+              "recall": 0.41379310344827586
+            },
+            {
+              "cutoff": "2017-12-01",
+              "reviews": 296,
+              "positive_sellers_caught": 214,
+              "precision": 0.722972972972973,
+              "recall": 0.40150093808630394
+            },
+            {
+              "cutoff": "2018-01-01",
+              "reviews": 401,
+              "positive_sellers_caught": 327,
+              "precision": 0.8154613466334164,
+              "recall": 0.5109375
+            },
+            {
+              "cutoff": "2018-02-01",
+              "reviews": 457,
+              "positive_sellers_caught": 363,
+              "precision": 0.7943107221006565,
+              "recall": 0.5401785714285714
+            },
+            {
+              "cutoff": "2018-03-01",
+              "reviews": 483,
+              "positive_sellers_caught": 367,
+              "precision": 0.7598343685300207,
+              "recall": 0.5485799701046338
+            },
+            {
+              "cutoff": "2018-04-01",
+              "reviews": 580,
+              "positive_sellers_caught": 379,
+              "precision": 0.653448275862069,
+              "recall": 0.6614310645724258
+            }
+          ],
+          "mean_reviews": 414.3333333333333,
+          "min_reviews": 269,
+          "max_reviews": 580,
+          "windows_over_budget": 6,
+          "mean_precision": 0.7581669439657172,
+          "mean_recall": 0.5127368579400351,
+          "top_k_mean_precision_same_windows": 0.6916666666666667,
+          "top_k_mean_recall_same_windows": 0.23263235975224372
+        }
+      }
+    }
+  },
   "limitations": [
     "Equal weight per window is descriptive. Windows overlap, sellers repeat, and these are not independent replications.",
     "The joined source includes only order statuses retained by the existing loader. Sellers without a delivery by grace end have no observed outcome in this evaluation.",
     "At a budget above the number of eligible sellers, the policy reviews the full eligible window.",
-    "This study does not validate prospective ranking, estimate causal intervention effects or savings, or promote a serving model."
+    "This study does not validate prospective ranking, estimate causal intervention effects or savings, or promote a serving model.",
+    "The loader keeps delivered, shipped and canceled orders by their end-of-extract status. Sellers whose only window purchases had another status are counted separately and never evaluated.",
+    "Test windows from 2018-01-01 onward overlap the March holdout purchase period, which earlier reports had already inspected. The model configurations are fixed and were not tuned on these windows.",
+    "Seller-bootstrap intervals are conditional on these historical windows. They do not cover new periods, marketplace drift or censored outcomes."
   ],
   "raw_sha256": {
     "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
