@@ -25,6 +25,18 @@ from src.evaluation.validation import (
 )
 
 
+def rolling_cutoffs():
+    return list(pd.date_range("2017-01-01", "2018-04-01", freq="MS"))
+
+
+def rolling_cohorts(snapshots, cutoffs):
+    for cutoff in cutoffs:
+        train = matured_training_rows(snapshots, cutoff)
+        test = snapshots[snapshots.cutoff == cutoff].sort_values("seller_id")
+        eligible = len(train) >= 50 and train.future_at_risk.nunique() >= 2 and len(test) >= 25
+        yield cutoff, train, test, eligible
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data/raw")
@@ -34,13 +46,11 @@ def main():
     args = parser.parse_args()
     config = RawDataConfig.from_directory(args.data_dir)
     items = DataLoader(config).build_joined_item_level_dataset()
-    cutoffs = list(pd.date_range("2017-01-01", "2018-04-01", freq="MS"))
+    cutoffs = rolling_cutoffs()
     snapshots = build_temporal_snapshots(items, cutoffs)
     windows, skipped, final_predictions = [], [], []
-    for cutoff in cutoffs:
-        train = matured_training_rows(snapshots, cutoff)
-        test = snapshots[snapshots.cutoff == cutoff].sort_values("seller_id")
-        if len(train) < 50 or train.future_at_risk.nunique() < 2 or len(test) < 25:
+    for cutoff, train, test, eligible in rolling_cohorts(snapshots, cutoffs):
+        if not eligible:
             skipped.append(
                 {
                     "cutoff": str(cutoff.date()),

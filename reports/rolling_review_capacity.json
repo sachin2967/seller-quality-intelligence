@@ -1,0 +1,1035 @@
+{
+  "scope": "exploratory retrospective Olist study; reused windows and repeated sellers",
+  "protocol": "Fixed model configurations, refitted with mature training labels before each cutoff; no tuning or threshold fitting; deterministic seller-ID tie order.",
+  "seed": 42,
+  "fixed_review_budgets": [
+    50,
+    100,
+    200
+  ],
+  "windows": [
+    {
+      "cutoff": "2017-06-01",
+      "train_rows": 126,
+      "latest_training_label_date": "2017-06-01",
+      "eligibility": {
+        "joined_future_purchase_sellers": 888,
+        "without_observed_delivery_by_grace_end": 15,
+        "observed_delivery_but_no_eligible_snapshot": 396,
+        "evaluated_sellers": 477
+      },
+      "positive_sellers": 281,
+      "policies": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 48,
+            "precision_at_k": 0.96,
+            "recall_at_k": 0.1708185053380783
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 92,
+            "precision_at_k": 0.92,
+            "recall_at_k": 0.3274021352313167
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 149,
+            "precision_at_k": 0.745,
+            "recall_at_k": 0.5302491103202847
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 36,
+            "precision_at_k": 0.72,
+            "recall_at_k": 0.12811387900355872
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 69,
+            "precision_at_k": 0.69,
+            "recall_at_k": 0.24555160142348753
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 133,
+            "precision_at_k": 0.665,
+            "recall_at_k": 0.47330960854092524
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 27,
+            "precision_at_k": 0.54,
+            "recall_at_k": 0.09608540925266904
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 64,
+            "precision_at_k": 0.64,
+            "recall_at_k": 0.2277580071174377
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 135,
+            "precision_at_k": 0.675,
+            "recall_at_k": 0.4804270462633452
+          }
+        ]
+      }
+    },
+    {
+      "cutoff": "2017-07-01",
+      "train_rows": 338,
+      "latest_training_label_date": "2017-06-29",
+      "eligibility": {
+        "joined_future_purchase_sellers": 980,
+        "without_observed_delivery_by_grace_end": 17,
+        "observed_delivery_but_no_eligible_snapshot": 437,
+        "evaluated_sellers": 526
+      },
+      "positive_sellers": 303,
+      "policies": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 49,
+            "precision_at_k": 0.98,
+            "recall_at_k": 0.1617161716171617
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 92,
+            "precision_at_k": 0.92,
+            "recall_at_k": 0.30363036303630364
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 157,
+            "precision_at_k": 0.785,
+            "recall_at_k": 0.5181518151815182
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 42,
+            "precision_at_k": 0.84,
+            "recall_at_k": 0.13861386138613863
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 77,
+            "precision_at_k": 0.77,
+            "recall_at_k": 0.25412541254125415
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 149,
+            "precision_at_k": 0.745,
+            "recall_at_k": 0.49174917491749176
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 26,
+            "precision_at_k": 0.52,
+            "recall_at_k": 0.0858085808580858
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 59,
+            "precision_at_k": 0.59,
+            "recall_at_k": 0.19471947194719472
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 145,
+            "precision_at_k": 0.725,
+            "recall_at_k": 0.47854785478547857
+          }
+        ]
+      }
+    },
+    {
+      "cutoff": "2017-08-01",
+      "train_rows": 672,
+      "latest_training_label_date": "2017-07-30",
+      "eligibility": {
+        "joined_future_purchase_sellers": 1068,
+        "without_observed_delivery_by_grace_end": 15,
+        "observed_delivery_but_no_eligible_snapshot": 488,
+        "evaluated_sellers": 565
+      },
+      "positive_sellers": 342,
+      "policies": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 50,
+            "precision_at_k": 1.0,
+            "recall_at_k": 0.14619883040935672
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 94,
+            "precision_at_k": 0.94,
+            "recall_at_k": 0.27485380116959063
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 172,
+            "precision_at_k": 0.86,
+            "recall_at_k": 0.5029239766081871
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 46,
+            "precision_at_k": 0.92,
+            "recall_at_k": 0.13450292397660818
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 90,
+            "precision_at_k": 0.9,
+            "recall_at_k": 0.2631578947368421
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 170,
+            "precision_at_k": 0.85,
+            "recall_at_k": 0.49707602339181284
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 25,
+            "precision_at_k": 0.5,
+            "recall_at_k": 0.07309941520467836
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 61,
+            "precision_at_k": 0.61,
+            "recall_at_k": 0.1783625730994152
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 144,
+            "precision_at_k": 0.72,
+            "recall_at_k": 0.42105263157894735
+          }
+        ]
+      }
+    },
+    {
+      "cutoff": "2017-09-01",
+      "train_rows": 1082,
+      "latest_training_label_date": "2017-08-29",
+      "eligibility": {
+        "joined_future_purchase_sellers": 1208,
+        "without_observed_delivery_by_grace_end": 22,
+        "observed_delivery_but_no_eligible_snapshot": 548,
+        "evaluated_sellers": 638
+      },
+      "positive_sellers": 408,
+      "policies": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 49,
+            "precision_at_k": 0.98,
+            "recall_at_k": 0.12009803921568628
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 95,
+            "precision_at_k": 0.95,
+            "recall_at_k": 0.23284313725490197
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 178,
+            "precision_at_k": 0.89,
+            "recall_at_k": 0.4362745098039216
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 46,
+            "precision_at_k": 0.92,
+            "recall_at_k": 0.11274509803921569
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 91,
+            "precision_at_k": 0.91,
+            "recall_at_k": 0.22303921568627452
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 171,
+            "precision_at_k": 0.855,
+            "recall_at_k": 0.41911764705882354
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 25,
+            "precision_at_k": 0.5,
+            "recall_at_k": 0.061274509803921566
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 59,
+            "precision_at_k": 0.59,
+            "recall_at_k": 0.14460784313725492
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 149,
+            "precision_at_k": 0.745,
+            "recall_at_k": 0.36519607843137253
+          }
+        ]
+      }
+    },
+    {
+      "cutoff": "2017-10-01",
+      "train_rows": 1559,
+      "latest_training_label_date": "2017-09-29",
+      "eligibility": {
+        "joined_future_purchase_sellers": 1240,
+        "without_observed_delivery_by_grace_end": 15,
+        "observed_delivery_but_no_eligible_snapshot": 523,
+        "evaluated_sellers": 702
+      },
+      "positive_sellers": 469,
+      "policies": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 50,
+            "precision_at_k": 1.0,
+            "recall_at_k": 0.10660980810234541
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 98,
+            "precision_at_k": 0.98,
+            "recall_at_k": 0.208955223880597
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 181,
+            "precision_at_k": 0.905,
+            "recall_at_k": 0.3859275053304904
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 49,
+            "precision_at_k": 0.98,
+            "recall_at_k": 0.1044776119402985
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 96,
+            "precision_at_k": 0.96,
+            "recall_at_k": 0.2046908315565032
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 185,
+            "precision_at_k": 0.925,
+            "recall_at_k": 0.39445628997867804
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 28,
+            "precision_at_k": 0.56,
+            "recall_at_k": 0.05970149253731343
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 66,
+            "precision_at_k": 0.66,
+            "recall_at_k": 0.14072494669509594
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 153,
+            "precision_at_k": 0.765,
+            "recall_at_k": 0.326226012793177
+          }
+        ]
+      }
+    },
+    {
+      "cutoff": "2017-11-01",
+      "train_rows": 2085,
+      "latest_training_label_date": "2017-10-29",
+      "eligibility": {
+        "joined_future_purchase_sellers": 1318,
+        "without_observed_delivery_by_grace_end": 17,
+        "observed_delivery_but_no_eligible_snapshot": 543,
+        "evaluated_sellers": 758
+      },
+      "positive_sellers": 522,
+      "policies": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 50,
+            "precision_at_k": 1.0,
+            "recall_at_k": 0.09578544061302682
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 96,
+            "precision_at_k": 0.96,
+            "recall_at_k": 0.1839080459770115
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 182,
+            "precision_at_k": 0.91,
+            "recall_at_k": 0.3486590038314176
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 49,
+            "precision_at_k": 0.98,
+            "recall_at_k": 0.09386973180076628
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 97,
+            "precision_at_k": 0.97,
+            "recall_at_k": 0.18582375478927204
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 184,
+            "precision_at_k": 0.92,
+            "recall_at_k": 0.3524904214559387
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 31,
+            "precision_at_k": 0.62,
+            "recall_at_k": 0.05938697318007663
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 71,
+            "precision_at_k": 0.71,
+            "recall_at_k": 0.1360153256704981
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 159,
+            "precision_at_k": 0.795,
+            "recall_at_k": 0.3045977011494253
+          }
+        ]
+      }
+    },
+    {
+      "cutoff": "2017-12-01",
+      "train_rows": 2650,
+      "latest_training_label_date": "2017-11-29",
+      "eligibility": {
+        "joined_future_purchase_sellers": 1332,
+        "without_observed_delivery_by_grace_end": 22,
+        "observed_delivery_but_no_eligible_snapshot": 507,
+        "evaluated_sellers": 803
+      },
+      "positive_sellers": 533,
+      "policies": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 49,
+            "precision_at_k": 0.98,
+            "recall_at_k": 0.09193245778611632
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 95,
+            "precision_at_k": 0.95,
+            "recall_at_k": 0.17823639774859287
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 176,
+            "precision_at_k": 0.88,
+            "recall_at_k": 0.3302063789868668
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 47,
+            "precision_at_k": 0.94,
+            "recall_at_k": 0.08818011257035648
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 94,
+            "precision_at_k": 0.94,
+            "recall_at_k": 0.17636022514071295
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 178,
+            "precision_at_k": 0.89,
+            "recall_at_k": 0.3339587242026266
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 25,
+            "precision_at_k": 0.5,
+            "recall_at_k": 0.04690431519699812
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 60,
+            "precision_at_k": 0.6,
+            "recall_at_k": 0.1125703564727955
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 137,
+            "precision_at_k": 0.685,
+            "recall_at_k": 0.2570356472795497
+          }
+        ]
+      }
+    },
+    {
+      "cutoff": "2018-01-01",
+      "train_rows": 3288,
+      "latest_training_label_date": "2017-12-30",
+      "eligibility": {
+        "joined_future_purchase_sellers": 1370,
+        "without_observed_delivery_by_grace_end": 21,
+        "observed_delivery_but_no_eligible_snapshot": 478,
+        "evaluated_sellers": 871
+      },
+      "positive_sellers": 640,
+      "policies": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 50,
+            "precision_at_k": 1.0,
+            "recall_at_k": 0.078125
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 98,
+            "precision_at_k": 0.98,
+            "recall_at_k": 0.153125
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 189,
+            "precision_at_k": 0.945,
+            "recall_at_k": 0.2953125
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 46,
+            "precision_at_k": 0.92,
+            "recall_at_k": 0.071875
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 96,
+            "precision_at_k": 0.96,
+            "recall_at_k": 0.15
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 185,
+            "precision_at_k": 0.925,
+            "recall_at_k": 0.2890625
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 32,
+            "precision_at_k": 0.64,
+            "recall_at_k": 0.05
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 66,
+            "precision_at_k": 0.66,
+            "recall_at_k": 0.103125
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 153,
+            "precision_at_k": 0.765,
+            "recall_at_k": 0.2390625
+          }
+        ]
+      }
+    },
+    {
+      "cutoff": "2018-02-01",
+      "train_rows": 3990,
+      "latest_training_label_date": "2018-01-29",
+      "eligibility": {
+        "joined_future_purchase_sellers": 1492,
+        "without_observed_delivery_by_grace_end": 28,
+        "observed_delivery_but_no_eligible_snapshot": 548,
+        "evaluated_sellers": 916
+      },
+      "positive_sellers": 672,
+      "policies": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 49,
+            "precision_at_k": 0.98,
+            "recall_at_k": 0.07291666666666667
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 97,
+            "precision_at_k": 0.97,
+            "recall_at_k": 0.14434523809523808
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 191,
+            "precision_at_k": 0.955,
+            "recall_at_k": 0.28422619047619047
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 50,
+            "precision_at_k": 1.0,
+            "recall_at_k": 0.0744047619047619
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 96,
+            "precision_at_k": 0.96,
+            "recall_at_k": 0.14285714285714285
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 190,
+            "precision_at_k": 0.95,
+            "recall_at_k": 0.28273809523809523
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 29,
+            "precision_at_k": 0.58,
+            "recall_at_k": 0.043154761904761904
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 59,
+            "precision_at_k": 0.59,
+            "recall_at_k": 0.08779761904761904
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 143,
+            "precision_at_k": 0.715,
+            "recall_at_k": 0.21279761904761904
+          }
+        ]
+      }
+    },
+    {
+      "cutoff": "2018-03-01",
+      "train_rows": 4748,
+      "latest_training_label_date": "2018-03-01",
+      "eligibility": {
+        "joined_future_purchase_sellers": 1559,
+        "without_observed_delivery_by_grace_end": 18,
+        "observed_delivery_but_no_eligible_snapshot": 590,
+        "evaluated_sellers": 951
+      },
+      "positive_sellers": 669,
+      "policies": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 47,
+            "precision_at_k": 0.94,
+            "recall_at_k": 0.07025411061285501
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 94,
+            "precision_at_k": 0.94,
+            "recall_at_k": 0.14050822122571002
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 188,
+            "precision_at_k": 0.94,
+            "recall_at_k": 0.28101644245142005
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 48,
+            "precision_at_k": 0.96,
+            "recall_at_k": 0.07174887892376682
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 92,
+            "precision_at_k": 0.92,
+            "recall_at_k": 0.1375186846038864
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 183,
+            "precision_at_k": 0.915,
+            "recall_at_k": 0.273542600896861
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 23,
+            "precision_at_k": 0.46,
+            "recall_at_k": 0.0343796711509716
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 53,
+            "precision_at_k": 0.53,
+            "recall_at_k": 0.07922272047832586
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 132,
+            "precision_at_k": 0.66,
+            "recall_at_k": 0.19730941704035873
+          }
+        ]
+      }
+    },
+    {
+      "cutoff": "2018-04-01",
+      "train_rows": 5551,
+      "latest_training_label_date": "2018-03-31",
+      "eligibility": {
+        "joined_future_purchase_sellers": 1667,
+        "without_observed_delivery_by_grace_end": 21,
+        "observed_delivery_but_no_eligible_snapshot": 672,
+        "evaluated_sellers": 974
+      },
+      "positive_sellers": 573,
+      "policies": {
+        "v1_logistic": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 50,
+            "precision_at_k": 1.0,
+            "recall_at_k": 0.08726003490401396
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 94,
+            "precision_at_k": 0.94,
+            "recall_at_k": 0.16404886561954624
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 176,
+            "precision_at_k": 0.88,
+            "recall_at_k": 0.30715532286212915
+          }
+        ],
+        "default_lightgbm": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 47,
+            "precision_at_k": 0.94,
+            "recall_at_k": 0.08202443280977312
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 92,
+            "precision_at_k": 0.92,
+            "recall_at_k": 0.16055846422338568
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 169,
+            "precision_at_k": 0.845,
+            "recall_at_k": 0.2949389179755672
+          }
+        ],
+        "historical_late_rate": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 18,
+            "precision_at_k": 0.36,
+            "recall_at_k": 0.031413612565445025
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 45,
+            "precision_at_k": 0.45,
+            "recall_at_k": 0.07853403141361257
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 106,
+            "precision_at_k": 0.53,
+            "recall_at_k": 0.1849912739965096
+          }
+        ]
+      }
+    }
+  ],
+  "skipped_windows": [
+    {
+      "cutoff": "2017-01-01",
+      "train_rows": 0,
+      "test_rows": 43
+    },
+    {
+      "cutoff": "2017-02-01",
+      "train_rows": 0,
+      "test_rows": 83
+    },
+    {
+      "cutoff": "2017-03-01",
+      "train_rows": 0,
+      "test_rows": 212
+    },
+    {
+      "cutoff": "2017-04-01",
+      "train_rows": 0,
+      "test_rows": 334
+    },
+    {
+      "cutoff": "2017-05-01",
+      "train_rows": 43,
+      "test_rows": 410
+    }
+  ],
+  "equal_weight_monthly_summary": {
+    "50": {
+      "v1_logistic": {
+        "mean_precision": 0.9836363636363636,
+        "mean_recall": 0.10924682411502792,
+        "more_positives_than_v1_months": 0,
+        "tied_v1_months": 11,
+        "fewer_positives_than_v1_months": 0
+      },
+      "default_lightgbm": {
+        "mean_precision": 0.92,
+        "mean_recall": 0.10005057203229493,
+        "more_positives_than_v1_months": 2,
+        "tied_v1_months": 0,
+        "fewer_positives_than_v1_months": 9
+      },
+      "historical_late_rate": {
+        "mean_precision": 0.5254545454545455,
+        "mean_recall": 0.05829170378681104,
+        "more_positives_than_v1_months": 0,
+        "tied_v1_months": 0,
+        "fewer_positives_than_v1_months": 11
+      }
+    },
+    "100": {
+      "v1_logistic": {
+        "mean_precision": 0.95,
+        "mean_recall": 0.21016876629443715,
+        "more_positives_than_v1_months": 0,
+        "tied_v1_months": 11,
+        "fewer_positives_than_v1_months": 0
+      },
+      "default_lightgbm": {
+        "mean_precision": 0.9,
+        "mean_recall": 0.19488029341443286,
+        "more_positives_than_v1_months": 1,
+        "tied_v1_months": 0,
+        "fewer_positives_than_v1_months": 10
+      },
+      "historical_late_rate": {
+        "mean_precision": 0.6027272727272728,
+        "mean_recall": 0.13485799046174995,
+        "more_positives_than_v1_months": 0,
+        "tied_v1_months": 0,
+        "fewer_positives_than_v1_months": 11
+      }
+    },
+    "200": {
+      "v1_logistic": {
+        "mean_precision": 0.8813636363636363,
+        "mean_recall": 0.3836457050774933,
+        "more_positives_than_v1_months": 0,
+        "tied_v1_months": 11,
+        "fewer_positives_than_v1_months": 0
+      },
+      "default_lightgbm": {
+        "mean_precision": 0.8622727272727273,
+        "mean_recall": 0.3729490912415291,
+        "more_positives_than_v1_months": 3,
+        "tied_v1_months": 0,
+        "fewer_positives_than_v1_months": 8
+      },
+      "historical_late_rate": {
+        "mean_precision": 0.7072727272727273,
+        "mean_recall": 0.3152039802150712,
+        "more_positives_than_v1_months": 0,
+        "tied_v1_months": 0,
+        "fewer_positives_than_v1_months": 11
+      }
+    }
+  },
+  "limitations": [
+    "Equal weight per window is descriptive. Windows overlap, sellers repeat, and these are not independent replications.",
+    "The joined source includes only order statuses retained by the existing loader. Sellers without a delivery by grace end have no observed outcome in this evaluation.",
+    "At a budget above the number of eligible sellers, the policy reviews the full eligible window.",
+    "This study does not validate prospective ranking, estimate causal intervention effects or savings, or promote a serving model."
+  ],
+  "raw_sha256": {
+    "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+    "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+    "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+    "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"
+  }
+}

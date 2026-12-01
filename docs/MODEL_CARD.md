@@ -55,6 +55,13 @@ fixed logistic regression achieved AP 0.8065 versus
 prevalence 0.5883. Its 95% seller-cluster interval was
 0.7736–0.8377, conditional on that period.
 
+A separate fixed-capacity rolling comparison uses 11 overlapping monthly
+windows. At 100 reviews per month, fixed logistic regression averaged
+precision 0.950 and recall 0.210, compared with 0.900 and 0.195 for
+default LightGBM. The report counts sellers with unobserved deliveries
+separately from those with a delivery but without an eligible snapshot.
+See the [review-capacity report](../reports/rolling_review_capacity.json).
+
 Retrospective 5-fold random-seller CV on 2,462 sellers
 (34.2% labeled at-risk) gives LightGBM ROC-AUC
 0.826 and PR-AUC 0.769,

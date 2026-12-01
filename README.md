@@ -129,6 +129,30 @@ make temporal
 python scripts/evaluate_rolling.py
 ```
 
+### Fixed-size seller review queues
+
+The [capacity study](reports/rolling_review_capacity.json) compares three
+rankings across the same 11 rolling windows. Each month refits the fixed
+logistic and default LightGBM models using labels mature by that cutoff.
+The heuristic ranks sellers by their point-in-time late-delivery rate.
+
+| Monthly review budget | v1 precision / recall | Default LightGBM precision / recall | Late-rate precision / recall |
+| ---: | ---: | ---: | ---: |
+| 50 | 0.984 / 0.109 | 0.920 / 0.100 | 0.525 / 0.058 |
+| 100 | 0.950 / 0.210 | 0.900 / 0.195 | 0.603 / 0.135 |
+| 200 | 0.881 / 0.384 | 0.862 / 0.373 | 0.707 / 0.315 |
+
+Averages weight each month equally. At 100 reviews, default LightGBM
+found fewer positive sellers than v1 in 10 of 11 windows. The report
+also counts future-purchase sellers excluded because no delivery was
+observed by the grace period and those with an observed delivery but
+without an eligible snapshot. Months overlap and sellers can repeat.
+The counts describe retrospective review, with no causal or savings estimate.
+
+```bash
+python scripts/evaluate_review_capacity.py --raw-dir data/raw/official_v2
+```
+
 ## Architecture
 
 ```mermaid
