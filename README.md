@@ -15,7 +15,7 @@ associations, and a diagnostic FastAPI/Streamlit demo.
 >
 > **Try it locally:** follow the [Quickstart](#quickstart) for the FastAPI/Streamlit
 > demo and view the [retrospective dashboard preview](docs/images/retrospective-marketplace.png).
-> This project does not currently have a hosted live demo.
+> A hosted copy of the retrospective dashboard runs at [demo.sachinyadav.me](https://demo.sachinyadav.me) (see [Hosted demo](#hosted-demo)).
 
 ![Aggregate Streamlit dashboard for retrospective seller-condition scores](docs/images/retrospective-marketplace.png)
 
@@ -250,6 +250,21 @@ make test        # lint and offline tests
 The tests create their own temporary fixtures and need no Olist files; `make train`
 and `make temporal` do. Docker: put the CSVs in `data/raw/` and run
 `docker compose up --build` (API on `8020`, dashboard on `8520`, loopback only).
+
+## Hosted demo
+
+`Dockerfile.demo` builds a self-contained dashboard image. Its build stage runs
+`scripts/download_olist.py` (row counts and SHA-256 checksums verified), trains the
+retrospective artifacts, then discards the raw CSVs. The final image contains only
+the processed seller table, model artifacts and benchmark reports, so no Olist data is
+committed. `render.yaml` deploys it as a free Render web service at
+`demo.sachinyadav.me`. The dashboard credits the dataset under its CC BY-NC-SA 4.0
+terms.
+
+```bash
+docker build -f Dockerfile.demo -t seller-demo .
+docker run --rm -p 8501:8501 seller-demo   # http://localhost:8501
+```
 
 ## API
 

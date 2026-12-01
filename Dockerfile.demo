@@ -1,0 +1,42 @@
+# Self-contained public demo image for the Streamlit dashboard.
+#
+# The build stage downloads the public Olist v2 release, verifies row counts and
+# SHA-256 checksums (scripts/download_olist.py), and trains the retrospective
+# artifacts. The final image carries only the processed seller table, model
+# artifacts and benchmark reports. Raw Olist CSVs never leave the build stage
+# and are never committed to the repository.
+
+FROM python:3.11-slim AS build
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY src/ src/
+COPY scripts/ scripts/
+RUN mkdir -p docs data/raw
+RUN python scripts/download_olist.py \
+    && cp data/raw/official_v2/olist_*.csv data/raw/ \
+    && python scripts/train_and_evaluate.py \
+    && rm -rf data/raw
+
+FROM python:3.11-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PORT=8501 \
+    PYTHONPATH=/app
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt .
+RUN pip install -r requirements.txt \
+    && groupadd --system app && useradd --system --gid app --home-dir /app app
+COPY src/ src/
+COPY streamlit_app/ streamlit_app/
+COPY --from=build /app/data/processed/ data/processed/
+COPY --from=build /app/models/ models/
+COPY --from=build /app/benchmark_report.json ./
+COPY temporal_benchmark_report.json ./
+RUN chown -R app:app /app
+USER app
+EXPOSE 8501
+CMD ["sh", "-c", "streamlit run streamlit_app/app.py --server.port=${PORT} --server.address=0.0.0.0 --server.headless=true --browser.gatherUsageStats=false"]
