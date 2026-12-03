@@ -2,8 +2,9 @@
 #
 # The build stage downloads the public Olist v2 release, verifies row counts and
 # SHA-256 checksums (scripts/download_olist.py), and trains the retrospective
-# artifacts. The final image carries only the processed seller table, model
-# artifacts and benchmark reports. Raw Olist CSVs never leave the build stage
+# artifacts and the label-free monthly review queues. The final image carries
+# only the processed seller table, review queues, model artifacts and reports.
+# Raw Olist CSVs never leave the build stage
 # and are never committed to the repository.
 
 FROM python:3.11-slim AS build
@@ -19,6 +20,9 @@ RUN mkdir -p docs data/raw
 RUN python scripts/download_olist.py \
     && cp data/raw/official_v2/olist_*.csv data/raw/ \
     && python scripts/train_and_evaluate.py \
+    && python scripts/evaluate_review_capacity.py --raw-dir data/raw/official_v2 \
+        --output /tmp/rolling_review_capacity.json --replicates 10 \
+        --demo-queues data/processed/review_queues.csv \
     && rm -rf data/raw
 
 FROM python:3.11-slim
