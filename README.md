@@ -8,6 +8,15 @@ Seller-level analytics on the public Olist Brazilian e-commerce data: validated 
 a point-in-time temporal benchmark, retrospective classification, Cox survival
 associations, and a diagnostic FastAPI/Streamlit demo.
 
+**At a glance**
+
+| | |
+| --- | --- |
+| **Problem** | Flag marketplace sellers likely to cause late deliveries, cancellations or poor reviews, using only data available at each cutoff |
+| **Result** | **0.812 average precision** against a 0.604 base rate on 961 seller snapshots in a later holdout. With a fixed budget of 100 reviews a month, the model's queue was **95% precise** vs 60% for a late-delivery-rate rule, across 11 rolling windows |
+| **Engineering** | Point-in-time features with an outcome grace period, temporal and rolling validation, unseen-seller evaluation, seller-bootstrap intervals, Cox survival analysis, FastAPI and Streamlit |
+| **Stack** | Python · pandas · scikit-learn · LightGBM · lifelines · FastAPI · Streamlit · Docker |
+
 > **Evaluation boundary.** This is a retrospective, observational research prototype.
 > It does not establish prospective seller-risk prediction, early warning, causal
 > intervention benefit or realized savings. Scores are uncalibrated and the API
@@ -15,7 +24,7 @@ associations, and a diagnostic FastAPI/Streamlit demo.
 >
 > **Try it locally:** follow the [Quickstart](#quickstart) for the FastAPI/Streamlit
 > demo and view the [retrospective dashboard preview](docs/images/retrospective-marketplace.png).
-> A hosted copy of the retrospective dashboard runs at [demo.sachinyadav.me](https://demo.sachinyadav.me) (see [Hosted demo](#hosted-demo)).
+> **Live demo:** [seller-quality-demo.onrender.com](https://seller-quality-demo.onrender.com) runs the retrospective dashboard (see [Hosted demo](#hosted-demo)).
 
 ![Aggregate Streamlit dashboard for retrospective seller-condition scores](docs/images/retrospective-marketplace.png)
 
@@ -258,8 +267,15 @@ and `make temporal` do. Docker: put the CSVs in `data/raw/` and run
 retrospective artifacts, then discards the raw CSVs. The final image contains only
 the processed seller table, model artifacts and benchmark reports, so no Olist data is
 committed. `render.yaml` deploys it as a free Render web service at
-`demo.sachinyadav.me`. The dashboard credits the dataset under its CC BY-NC-SA 4.0
+[seller-quality-demo.onrender.com](https://seller-quality-demo.onrender.com). The dashboard credits the dataset under its CC BY-NC-SA 4.0
 terms.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/sachin2967/seller-quality-intelligence)
+
+CI builds the same image, runs it under the free plan's 512 MB limit and renders the
+dashboard in headless Chromium ([workflow](.github/workflows/demo-image.yml)). A
+scheduled workflow requests the health endpoint every 10 minutes so the free
+service does not idle out; one always-on service fits in the free plan's monthly hours.
 
 ```bash
 docker build -f Dockerfile.demo -t seller-demo .
