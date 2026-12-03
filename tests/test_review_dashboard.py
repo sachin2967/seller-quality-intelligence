@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 from streamlit.testing.v1 import AppTest
 
@@ -8,7 +10,8 @@ def test_dashboard_applies_budget_to_selected_cutoff(monkeypatch):
     frame = pd.DataFrame(rows, columns=["cutoff", "seller_id", "score"])
     monkeypatch.setattr(pd, "read_csv", lambda *args, **kwargs: frame)
 
-    app = AppTest.from_file("streamlit_app/app.py").run()
+    entrypoint = Path(__file__).resolve().parents[1] / "streamlit_app/app.py"
+    app = AppTest.from_file(entrypoint).run()
     assert not app.exception
     assert app.dataframe[0].value["Seller"].tolist() == ["different-cohort"]
 
