@@ -17,8 +17,11 @@ def test_dashboard_applies_budget_to_selected_cutoff(monkeypatch):
 
     app.selectbox[0].set_value("2018-01-01").run()
     assert not app.exception
-    selected = app.dataframe[0].value["Seller"].tolist()
-    assert selected == [f"seller-{i:03}" for i in range(1, 101)]
+    table = app.dataframe[0].value
+    assert table["Seller"].tolist() == [f"seller-{i:03}" for i in range(1, 101)]
+    assert table["Rank"].tolist() == list(range(1, 101))
+    assert table["Percentile"].iloc[0] == 100.0
+    assert table["Percentile"].iloc[-1] == round(100 * (1 - 99 / 150), 1)
 
     app.selectbox[1].set_value(200).run()
     assert not app.exception

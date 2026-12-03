@@ -71,9 +71,23 @@ if mode == "Monthly review queue":
         budget
     )
     queue = queue.reset_index(drop=True)
-    queue.index += 1
+    rank = queue.index + 1
+    queue.insert(0, "Rank", rank)
+    queue["Percentile"] = (100 * (1 - (rank - 1) / len(cohort))).round(1)
     st.caption(f"{len(queue)} selected from {len(cohort)} eligible historical sellers")
-    st.dataframe(queue.rename(columns={"seller_id": "Seller", "score": "Model score"}))
+    st.caption(
+        "Scores are uncalibrated ranking scores, so the queue uses their order: "
+        "the top sellers in a month often all score above 0.99. Percentile is the "
+        "seller's position within this month's eligible cohort (100 = highest risk)."
+    )
+    st.dataframe(
+        queue.rename(columns={"seller_id": "Seller", "score": "Model score"}),
+        hide_index=True,
+        column_config={
+            "Model score": st.column_config.NumberColumn(format="%.3f"),
+            "Percentile": st.column_config.NumberColumn(format="%.1f"),
+        },
+    )
     st.stop()
 
 
