@@ -37,6 +37,27 @@ associations, and a diagnostic FastAPI/Streamlit demo.
 
 ## Results
 
+### Model development v2
+
+**v1 (class-weighted logistic regression) remains champion.** The Optuna-tuned
+LightGBM challenger won development cross-validation but lost the September
+promotion gate by 0.0530 AP (paired 95% interval −0.0910 to −0.0141), and it
+also scored lower on the full March holdout. The unseen-seller subset showed a
+small v2 gain with overlapping intervals.
+
+| March holdout | Sellers | Prevalence | v1 AP (95% CI) | v2 AP (95% CI) |
+| --- | ---: | ---: | ---: | ---: |
+| All | 961 | 0.6035 | 0.8119 (0.7853–0.8375) | 0.7901 (0.7612–0.8216) |
+| Unseen in training | 450 | 0.5711 | 0.7866 (0.7501–0.8217) | 0.7957 (0.7614–0.8341) |
+
+*Negative finding:* v2's validation-selected F1 threshold flagged all 961 holdout
+sellers, so precision equalled prevalence. The reported decision rule is instead a
+monthly top-*k* review budget. At *k* = 50/100/200, v1 caught 48/92/178 adverse
+outcomes on the March holdout, against 44/88/175 for v2.
+
+See the [development protocol](docs/MODEL_DEVELOPMENT.md) and [full report](model_v2_report.json)
+for ROC-AUC, Brier scores, the validation gate, and a from-scratch reproduction check.
+
 ### Temporal observational benchmark (`temporal_benchmark_report.json`)
 
 The full-release rerun uses the same 6 scheduled cutoffs
@@ -115,6 +136,82 @@ make temporal
 python scripts/evaluate_rolling.py
 ```
 
+### Fixed-size seller review queues (retrospective ranking quality)
+
+To use these cohorts in Streamlit, generate the dashboard export from the official
+Olist CSVs and launch the app:
+
+```bash
+python scripts/evaluate_review_capacity.py --demo-queues data/processed/review_queues.csv
+python -m streamlit run streamlit_app/app.py
+```
+
+The default view shows up to 50, 100, or 200 sellers at a selected cutoff using
+the logistic regression ranking. The export includes the historical cohort,
+seller IDs and model scores. Its cohort membership follows the retrospective
+benchmark's observed-outcome eligibility rule. The full-history diagnostics
+remain available from the dashboard view selector.
+
+The [capacity study](reports/rolling_review_capacity.json) asks a narrow question.
+If a team can review *k* sellers a month, how many of the *k* highest-ranked sellers
+had an adverse outcome (a late delivery or a review of 2 or lower) in the next 90 days?
+It compares three rankings over 11 overlapping monthly windows (2017-06 to 2018-04,
+477–974 evaluated sellers per window). Each month refits fixed-configuration v1
+logistic regression and default LightGBM on labels matured by that cutoff. The
+heuristic ranks sellers by their point-in-time late-delivery rate. Nothing was
+tuned on these windows.
+
+![Precision at each monthly review budget with 95% seller-bootstrap intervals](docs/images/capacity_precision_at_budget.png)
+
+| Budget *k* | Policy | Precision (95% CI) | Recall (95% CI) | Per-window precision, min–max | Windows vs v1 (more / tied / fewer positives) |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 50 | v1 logistic | 0.984 (0.956–0.996) | 0.109 (0.103–0.115) | 0.94–1.00 | — |
+| 50 | Default LightGBM | 0.920 (0.887–0.944) | 0.100 (0.095–0.106) | 0.72–1.00 | 2 / 0 / 9 |
+| 50 | Late-rate heuristic | 0.525 (0.458–0.589) | 0.058 (0.051–0.066) | 0.36–0.64 | 0 / 0 / 11 |
+| 100 | v1 logistic | 0.950 (0.918–0.967) | 0.210 (0.199–0.220) | 0.92–0.98 | — |
+| 100 | Default LightGBM | 0.900 (0.870–0.920) | 0.195 (0.185–0.205) | 0.69–0.97 | 1 / 0 / 10 |
+| 100 | Late-rate heuristic | 0.603 (0.553–0.654) | 0.135 (0.122–0.147) | 0.45–0.71 | 0 / 0 / 11 |
+| 200 | v1 logistic | 0.881 (0.853–0.908) | 0.384 (0.370–0.401) | 0.745–0.955 | — |
+| 200 | Default LightGBM | 0.862 (0.836–0.883) | 0.373 (0.357–0.389) | 0.665–0.950 | 3 / 0 / 8 |
+| 200 | Late-rate heuristic | 0.707 (0.671–0.738) | 0.315 (0.296–0.333) | 0.53–0.795 | 0 / 0 / 11 |
+
+Estimates are equal-weight means over the 11 windows. Per-window prevalence is
+0.58–0.73, so every policy beats random review, and the heuristic only modestly.
+The intervals come from a percentile bootstrap (1,000 replicates, seed 42) that
+resamples **sellers**. Each replicate reuses one seller draw in every window,
+because 1,220 of the 1,367 sellers appear in more than one window (6.0 windows on
+average). Drawing independently per window treats those repeats as new evidence
+and narrows the interval, for example 0.929–0.959 instead of 0.918–0.967 for v1
+at *k* = 100. The paired v1 − LightGBM precision difference is 0.027–0.071 at
+*k* = 100 and 0.005–0.038 at *k* = 200.
+
+**Decision rule.** Review the top *k* sellers at each cutoff. This needs no fitted
+threshold. As a check, score thresholds were set for each budget on the five
+validation windows (2017-06 to 2017-10, all outcomes observed before the March
+holdout) and frozen for the six test windows. Seller populations grew, so the
+frozen v1 thresholds overshot the budget. At *k* = 50 they flagged 54–70 sellers
+a month and exceeded the budget in all six test windows. The late-rate threshold
+flagged 69–197. A fixed score cutoff does not hold a capacity, so the reported
+policy is the ranking.
+
+**Exclusions per window** (all in the report): 7–26 sellers whose only purchases
+had an order status the loader drops, 15–28 with no delivery observed by the end
+of the grace period, and 396–672 with an observed delivery but no eligible snapshot
+(fewer than two completed prior orders).
+
+**Scope.** This measures retrospective ranking quality on the historical label. It
+does not measure what reviewing a seller would change. The data supports no causal
+claim and no savings figure (Olist GMV is in BRL, and no intervention was observed).
+Limitations: sellers repeat across windows, the 90-day purchase windows of
+consecutive months overlap, and the windows from 2018-01 onward overlap the
+previously inspected March holdout. Outcomes are right-censored: undelivered and
+status-filtered orders have no observed outcome, which can bias observed risk.
+
+```bash
+python scripts/evaluate_review_capacity.py --raw-dir data/raw/official_v2
+python scripts/plot_review_capacity.py
+```
+
 ## Architecture
 
 ```mermaid
@@ -164,10 +261,14 @@ and `make temporal` do. Docker: put the CSVs in `data/raw/` and run
 | `GET /api/sellers/{seller_id}` | Diagnostic score, drivers and playbook (`404` if unknown) |
 | `POST /api/score` | Score a hypothetical seller profile |
 
-Every scoring response includes `evaluation_scope`, `score_interpretation` and
-`action_scope` fields. `risk_probability` is a compatibility name for an uncalibrated
-score, not a calibrated probability. Production mode (`APP_ENV=production`) requires a
-32+ character `SELLER_API_KEY` sent as `X-API-Key`; bodies are capped at 64 KiB.
+Every scoring response includes `evaluation_scope`, `score_interpretation`,
+`action_scope`, and up to three model `reason_codes`. The compatibility field
+`risk_probability` contains the raw score. POST `/api/score` also accepts the
+eight point-in-time features described in the [model card](docs/MODEL_CARD.md).
+That payload uses the temporal artifact and returns `calibrated_probability`.
+The full-history model returns null for `calibrated_probability`. Production mode
+(`APP_ENV=production`) requires a
+32+ character `SELLER_API_KEY` sent as `X-API-Key`. Bodies are capped at 64 KiB.
 Operator authentication is not multi-user authorization; remote use needs TLS and
 access controls. See [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
@@ -201,7 +302,7 @@ access controls. See [docs/OPERATIONS.md](docs/OPERATIONS.md).
 [Model monitoring](https://github.com/sachin2967/model-monitoring-drift-platform) ·
 [ADK commerce analyst](https://github.com/sachin2967/google-adk-multi-agent-analyst) ·
 [LeetCode mentor](https://github.com/sachin2967/leetcode-knowledge-system) ·
-[Portfolio guide](https://github.com/sachin2967/ml-portfolio)
+[Portfolio guide](https://sachinyadav.me/)
 
 ## License
 

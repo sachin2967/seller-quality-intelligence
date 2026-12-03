@@ -2,10 +2,10 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
-data/raw/
-models/*.joblib
+/data/raw/
+models/**/*.joblib
 .venv/
 .env
-data/
+/data/
 .env.*
 !.env.example

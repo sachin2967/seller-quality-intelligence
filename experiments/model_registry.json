@@ -1,0 +1,230 @@
+{
+  "schema_version": "seller-registry-v1",
+  "champion": 1,
+  "models": [
+    {
+      "version": 1,
+      "registered_at": "2026-12-01T17:00:28Z",
+      "stage": "champion",
+      "name": "v1-temporal-logistic-regression",
+      "family": "logistic_regression",
+      "params": {},
+      "seed": 42,
+      "raw_sha256": {
+        "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+        "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+        "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+        "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"
+      },
+      "artifact_path": "models/candidates/temporal_v1-0f0900ef097cdd5559a6aa4ba0cd617931298be46d7d08703572927e55892851.joblib",
+      "artifact_sha256": "0f0900ef097cdd5559a6aa4ba0cd617931298be46d7d08703572927e55892851",
+      "promotion": {
+        "reason": "Existing fixed temporal benchmark baseline"
+      }
+    },
+    {
+      "version": 2,
+      "registered_at": "2026-12-01T17:00:30Z",
+      "stage": "candidate",
+      "name": "v2-logistic_regression",
+      "family": "logistic_regression",
+      "seed": 42,
+      "raw_sha256": {
+        "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+        "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+        "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+        "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"
+      },
+      "params": {},
+      "fold_ap": [
+        0.4159171807303191,
+        0.887650812907876
+      ],
+      "mean_ap": 0.6517839968190975,
+      "artifact_path": "models/candidates/logistic_regression-0c9d28729a98fb300e8adbb69601d6a05866a44e54e610471ec6fb2c87c416a3.joblib",
+      "artifact_sha256": "0c9d28729a98fb300e8adbb69601d6a05866a44e54e610471ec6fb2c87c416a3"
+    },
+    {
+      "version": 3,
+      "registered_at": "2026-12-01T17:00:30Z",
+      "stage": "candidate",
+      "name": "v2-lightgbm_default",
+      "family": "lightgbm_default",
+      "seed": 42,
+      "raw_sha256": {
+        "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+        "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+        "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+        "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"
+      },
+      "params": {},
+      "fold_ap": [
+        0.5178571428571429,
+        0.7689094604114373
+      ],
+      "mean_ap": 0.64338330163429,
+      "artifact_path": "models/candidates/lightgbm_default-51d3a018c0b11e8ea29bafde4952d9e19409d136aab72061fae44c47d519aa46.joblib",
+      "artifact_sha256": "51d3a018c0b11e8ea29bafde4952d9e19409d136aab72061fae44c47d519aa46"
+    },
+    {
+      "version": 4,
+      "registered_at": "2026-12-01T17:00:30Z",
+      "stage": "candidate",
+      "name": "v2-lightgbm_optuna",
+      "family": "lightgbm_optuna",
+      "seed": 42,
+      "raw_sha256": {
+        "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+        "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+        "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+        "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"
+      },
+      "params": {
+        "subsample_freq": 1,
+        "n_estimators": 100,
+        "learning_rate": 0.024473888350254186,
+        "num_leaves": 22,
+        "min_child_samples": 7,
+        "subsample": 0.9999160736852177,
+        "colsample_bytree": 0.8665505382983285,
+        "reg_lambda": 1.2553851307681805,
+        "scale_pos_weight": 1.4185035105008221
+      },
+      "fold_ap": [
+        0.5669990053400482,
+        0.8554128840900124
+      ],
+      "mean_ap": 0.7112059447150303,
+      "artifact_path": "models/candidates/lightgbm_optuna-0f65c6f63526ad682123bce447a939612dca1f37173112ad4098b6f216444460.joblib",
+      "artifact_sha256": "0f65c6f63526ad682123bce447a939612dca1f37173112ad4098b6f216444460",
+      "validation_gate": {
+        "promote": false,
+        "checks": {
+          "validation_ap_improves": false,
+          "probability_better_meets_bar": false,
+          "latency_within_budget": true,
+          "beats_v1_validation_ap": false
+        },
+        "comparison": {
+          "difference": -0.052975788345611785,
+          "lower_95": -0.09103599695491829,
+          "upper_95": -0.014067524558738331,
+          "probability_challenger_better": 0.001,
+          "n_resamples": 1000
+        },
+        "criteria": {
+          "min_probability_better": 0.8,
+          "max_latency_p95_ms": 10.0
+        },
+        "latency_p95_ms_predict_calibrate_explain": 1.7776050051907073,
+        "validation_rows": 195,
+        "compared_champion": "v1-temporal-logistic-regression",
+        "v1_validation_ap": 0.8384077627946801,
+        "v2_validation_ap": 0.7854319744490683
+      },
+      "compared_champion_version": 1
+    },
+    {
+      "version": 5,
+      "registered_at": "2026-12-01T17:05:24Z",
+      "stage": "candidate",
+      "name": "v2-logistic_regression",
+      "family": "logistic_regression",
+      "seed": 42,
+      "raw_sha256": {
+        "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+        "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+        "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+        "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"
+      },
+      "params": {},
+      "fold_ap": [
+        0.4159171807303191,
+        0.887650812907876
+      ],
+      "mean_ap": 0.6517839968190975,
+      "artifact_path": "models/candidates/logistic_regression-0c9d28729a98fb300e8adbb69601d6a05866a44e54e610471ec6fb2c87c416a3.joblib",
+      "artifact_sha256": "0c9d28729a98fb300e8adbb69601d6a05866a44e54e610471ec6fb2c87c416a3"
+    },
+    {
+      "version": 6,
+      "registered_at": "2026-12-01T17:05:24Z",
+      "stage": "candidate",
+      "name": "v2-lightgbm_default",
+      "family": "lightgbm_default",
+      "seed": 42,
+      "raw_sha256": {
+        "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+        "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+        "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+        "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"
+      },
+      "params": {},
+      "fold_ap": [
+        0.5178571428571429,
+        0.7689094604114373
+      ],
+      "mean_ap": 0.64338330163429,
+      "artifact_path": "models/candidates/lightgbm_default-51d3a018c0b11e8ea29bafde4952d9e19409d136aab72061fae44c47d519aa46.joblib",
+      "artifact_sha256": "51d3a018c0b11e8ea29bafde4952d9e19409d136aab72061fae44c47d519aa46"
+    },
+    {
+      "version": 7,
+      "registered_at": "2026-12-01T17:05:24Z",
+      "stage": "candidate",
+      "name": "v2-lightgbm_optuna",
+      "family": "lightgbm_optuna",
+      "seed": 42,
+      "raw_sha256": {
+        "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+        "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+        "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+        "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"
+      },
+      "params": {
+        "subsample_freq": 1,
+        "n_estimators": 100,
+        "learning_rate": 0.024473888350254186,
+        "num_leaves": 22,
+        "min_child_samples": 7,
+        "subsample": 0.9999160736852177,
+        "colsample_bytree": 0.8665505382983285,
+        "reg_lambda": 1.2553851307681805,
+        "scale_pos_weight": 1.4185035105008221
+      },
+      "fold_ap": [
+        0.5669990053400482,
+        0.8554128840900124
+      ],
+      "mean_ap": 0.7112059447150303,
+      "artifact_path": "models/candidates/lightgbm_optuna-0f65c6f63526ad682123bce447a939612dca1f37173112ad4098b6f216444460.joblib",
+      "artifact_sha256": "0f65c6f63526ad682123bce447a939612dca1f37173112ad4098b6f216444460",
+      "validation_gate": {
+        "promote": false,
+        "checks": {
+          "validation_ap_improves": false,
+          "probability_better_meets_bar": false,
+          "latency_within_budget": true,
+          "beats_v1_validation_ap": false
+        },
+        "comparison": {
+          "difference": -0.052975788345611785,
+          "lower_95": -0.09103599695491829,
+          "upper_95": -0.014067524558738331,
+          "probability_challenger_better": 0.001,
+          "n_resamples": 1000
+        },
+        "criteria": {
+          "min_probability_better": 0.8,
+          "max_latency_p95_ms": 10.0
+        },
+        "latency_p95_ms_predict_calibrate_explain": 3.6249550030333917,
+        "validation_rows": 195,
+        "compared_champion": "v1-temporal-logistic-regression",
+        "v1_validation_ap": 0.8384077627946801,
+        "v2_validation_ap": 0.7854319744490683
+      },
+      "compared_champion_version": 1
+    }
+  ]
+}

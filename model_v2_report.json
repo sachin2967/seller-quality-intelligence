@@ -1,0 +1,326 @@
+{
+  "seed": 42,
+  "package_versions": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "optuna": "5.1.0",
+    "joblib": "1.6.0"
+  },
+  "raw_sha256": {
+    "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+    "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+    "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+    "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"
+  },
+  "cutoff_schedule": [
+    "2017-01-01",
+    "2017-04-01",
+    "2017-06-30",
+    "2017-09-28",
+    "2017-12-27",
+    "2018-03-27"
+  ],
+  "feature_columns": [
+    "orders_lookback",
+    "items_lookback",
+    "gmv_lookback",
+    "avg_price_lookback",
+    "late_rate_lookback",
+    "mean_review_lookback",
+    "transit_days_lookback",
+    "tenure_days_lookback"
+  ],
+  "training_rows": 1604,
+  "windows": [
+    {
+      "validation_cutoff": "2017-06-30",
+      "mature_fit_rows": 20,
+      "development_rows": 112,
+      "calibration_rows": 45
+    },
+    {
+      "validation_cutoff": "2017-09-28",
+      "mature_fit_rows": 148,
+      "development_rows": 206,
+      "threshold_rows": 80,
+      "gate_rows": 195
+    }
+  ],
+  "trials": {
+    "COMPLETE": 27,
+    "PRUNED": 13
+  },
+  "development": {
+    "logistic_regression": {
+      "params": {},
+      "fold_ap": [
+        0.4159171807303191,
+        0.887650812907876
+      ],
+      "mean_ap": 0.6517839968190975
+    },
+    "lightgbm_default": {
+      "params": {},
+      "fold_ap": [
+        0.5178571428571429,
+        0.7689094604114373
+      ],
+      "mean_ap": 0.64338330163429
+    },
+    "lightgbm_optuna": {
+      "params": {
+        "subsample_freq": 1,
+        "n_estimators": 100,
+        "learning_rate": 0.024473888350254186,
+        "num_leaves": 22,
+        "min_child_samples": 7,
+        "subsample": 0.9999160736852177,
+        "colsample_bytree": 0.8665505382983285,
+        "reg_lambda": 1.2553851307681805,
+        "scale_pos_weight": 1.4185035105008221
+      },
+      "fold_ap": [
+        0.5669990053400482,
+        0.8554128840900124
+      ],
+      "mean_ap": 0.7112059447150303
+    }
+  },
+  "selected": "lightgbm_optuna",
+  "calibration": {
+    "v1": {
+      "method": "platt_sigmoid_on_logit",
+      "slope": 0.0,
+      "intercept": 0.6931471805599452
+    },
+    "v2": {
+      "method": "platt_sigmoid_on_logit",
+      "slope": 0.5253464847667711,
+      "intercept": 0.020148370657177277
+    }
+  },
+  "v2_threshold": 0.34322859031856373,
+  "promotion_gate": {
+    "promote": false,
+    "checks": {
+      "validation_ap_improves": false,
+      "probability_better_meets_bar": false,
+      "latency_within_budget": true,
+      "beats_v1_validation_ap": false
+    },
+    "comparison": {
+      "difference": -0.052975788345611785,
+      "lower_95": -0.09103599695491829,
+      "upper_95": -0.014067524558738331,
+      "probability_challenger_better": 0.001,
+      "n_resamples": 1000
+    },
+    "criteria": {
+      "min_probability_better": 0.8,
+      "max_latency_p95_ms": 10.0
+    },
+    "latency_p95_ms_predict_calibrate_explain": 3.6249550030333917,
+    "validation_rows": 195,
+    "compared_champion": "v1-temporal-logistic-regression",
+    "v1_validation_ap": 0.8384077627946801,
+    "v2_validation_ap": 0.7854319744490683
+  },
+  "promoted": false,
+  "holdout": {
+    "all": {
+      "v1": {
+        "rows": 961,
+        "prevalence": 0.603537981269511,
+        "average_precision": {
+          "estimate": 0.8119214618445141,
+          "lower": 0.7853302188236216,
+          "upper": 0.8375242859018415,
+          "confidence": 0.95,
+          "n_resamples": 1000
+        },
+        "roc_auc": 0.7370395510905965,
+        "brier_before_calibration": 0.20789695727084456,
+        "brier_after_calibration": 0.24326511735460749,
+        "review_budgets": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 48,
+            "precision_at_k": 0.96,
+            "recall_at_k": 0.08275862068965517
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 92,
+            "precision_at_k": 0.92,
+            "recall_at_k": 0.15862068965517243
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 178,
+            "precision_at_k": 0.89,
+            "recall_at_k": 0.30689655172413793
+          }
+        ]
+      },
+      "v2": {
+        "rows": 961,
+        "prevalence": 0.603537981269511,
+        "average_precision": {
+          "estimate": 0.7900794420591184,
+          "lower": 0.7611601502737159,
+          "upper": 0.8215561304183496,
+          "confidence": 0.95,
+          "n_resamples": 1000
+        },
+        "roc_auc": 0.7188388089419857,
+        "brier_before_calibration": 0.22876261544795265,
+        "brier_after_calibration": 0.2131564586802185,
+        "review_budgets": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 44,
+            "precision_at_k": 0.88,
+            "recall_at_k": 0.07586206896551724
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 88,
+            "precision_at_k": 0.88,
+            "recall_at_k": 0.15172413793103448
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 175,
+            "precision_at_k": 0.875,
+            "recall_at_k": 0.3017241379310345
+          }
+        ]
+      }
+    },
+    "unseen_sellers": {
+      "v1": {
+        "rows": 450,
+        "prevalence": 0.5711111111111111,
+        "average_precision": {
+          "estimate": 0.7865794485489036,
+          "lower": 0.7501267328524824,
+          "upper": 0.82171596610587,
+          "confidence": 0.95,
+          "n_resamples": 1000
+        },
+        "roc_auc": 0.7017197233926735,
+        "brier_before_calibration": 0.22129133742582535,
+        "brier_after_calibration": 0.2540740740740741,
+        "review_budgets": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 49,
+            "precision_at_k": 0.98,
+            "recall_at_k": 0.19066147859922178
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 86,
+            "precision_at_k": 0.86,
+            "recall_at_k": 0.3346303501945525
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 146,
+            "precision_at_k": 0.73,
+            "recall_at_k": 0.5680933852140078
+          }
+        ]
+      },
+      "v2": {
+        "rows": 450,
+        "prevalence": 0.5711111111111111,
+        "average_precision": {
+          "estimate": 0.7956585873689003,
+          "lower": 0.7613574285525362,
+          "upper": 0.8340985277713822,
+          "confidence": 0.95,
+          "n_resamples": 1000
+        },
+        "roc_auc": 0.7162355597669402,
+        "brier_before_calibration": 0.21731695105405302,
+        "brier_after_calibration": 0.21578997668176086,
+        "review_budgets": [
+          {
+            "budget": 50,
+            "sellers_reviewed": 50,
+            "positive_sellers_caught": 49,
+            "precision_at_k": 0.98,
+            "recall_at_k": 0.19066147859922178
+          },
+          {
+            "budget": 100,
+            "sellers_reviewed": 100,
+            "positive_sellers_caught": 87,
+            "precision_at_k": 0.87,
+            "recall_at_k": 0.33852140077821014
+          },
+          {
+            "budget": 200,
+            "sellers_reviewed": 200,
+            "positive_sellers_caught": 147,
+            "precision_at_k": 0.735,
+            "recall_at_k": 0.5719844357976653
+          }
+        ]
+      }
+    }
+  },
+  "v2_holdout_at_threshold": {
+    "tn": 0,
+    "fp": 381,
+    "fn": 0,
+    "tp": 580
+  },
+  "max_explanation_additivity_error": 3.552713678800501e-15,
+  "global_importance": [
+    {
+      "feature": "orders_lookback",
+      "mean_abs_log_odds": 0.5369178294347458
+    },
+    {
+      "feature": "items_lookback",
+      "mean_abs_log_odds": 0.360434179222659
+    },
+    {
+      "feature": "tenure_days_lookback",
+      "mean_abs_log_odds": 0.26852097925274965
+    },
+    {
+      "feature": "transit_days_lookback",
+      "mean_abs_log_odds": 0.11091306688528473
+    },
+    {
+      "feature": "avg_price_lookback",
+      "mean_abs_log_odds": 0.08134237828530919
+    },
+    {
+      "feature": "mean_review_lookback",
+      "mean_abs_log_odds": 0.07195127547428774
+    },
+    {
+      "feature": "gmv_lookback",
+      "mean_abs_log_odds": 0.04609980868861616
+    },
+    {
+      "feature": "late_rate_lookback",
+      "mean_abs_log_odds": 0.021544074368459835
+    }
+  ]
+}
