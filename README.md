@@ -138,6 +138,20 @@ python scripts/evaluate_rolling.py
 
 ### Fixed-size seller review queues (retrospective ranking quality)
 
+To use these cohorts in Streamlit, generate the dashboard export from the official
+Olist CSVs and launch the app:
+
+```bash
+python scripts/evaluate_review_capacity.py --demo-queues data/processed/review_queues.csv
+python -m streamlit run streamlit_app/app.py
+```
+
+The default view shows up to 50, 100, or 200 sellers at a selected cutoff using
+the logistic regression ranking. The export includes the historical cohort,
+seller IDs and model scores. Its cohort membership follows the retrospective
+benchmark's observed-outcome eligibility rule. The full-history diagnostics
+remain available from the dashboard view selector.
+
 The [capacity study](reports/rolling_review_capacity.json) asks a narrow question.
 If a team can review *k* sellers a month, how many of the *k* highest-ranked sellers
 had an adverse outcome (a late delivery or a review of 2 or lower) in the next 90 days?
@@ -288,7 +302,7 @@ access controls. See [docs/OPERATIONS.md](docs/OPERATIONS.md).
 [Model monitoring](https://github.com/sachin2967/model-monitoring-drift-platform) ·
 [ADK commerce analyst](https://github.com/sachin2967/google-adk-multi-agent-analyst) ·
 [LeetCode mentor](https://github.com/sachin2967/leetcode-knowledge-system) ·
-[Portfolio guide](https://github.com/sachin2967/ml-portfolio)
+[Portfolio guide](https://sachinyadav.me/)
 
 ## License
 

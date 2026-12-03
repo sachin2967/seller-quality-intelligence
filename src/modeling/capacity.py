@@ -32,13 +32,15 @@ class Window:
                 raise ValueError("Scores must be finite and aligned with sellers.")
 
 
-def ranked(window: Window, policy: str) -> tuple[np.ndarray, np.ndarray]:
-    """Rank by descending score with seller-ID tie order (label-free).
+def review_order(sellers: np.ndarray, scores: np.ndarray) -> np.ndarray:
+    """Rank by descending score with seller ID as the tie-break."""
+    by_id = np.argsort(sellers, kind="stable")
+    return by_id[np.argsort(-scores[by_id], kind="stable")]
 
-    Matches ``review_budget_metrics``: sellers sorted by ID, then a stable sort.
-    """
-    by_id = np.argsort(window.sellers, kind="stable")
-    order = by_id[np.argsort(-window.scores[policy][by_id], kind="stable")]
+
+def ranked(window: Window, policy: str) -> tuple[np.ndarray, np.ndarray]:
+    """Return the review ordering and aligned retrospective labels."""
+    order = review_order(window.sellers, window.scores[policy])
     return order, window.labels[order]
 
 
@@ -178,7 +180,9 @@ def seller_bootstrap(
                 if p == reference:
                     continue
                 diff = ref - np.nanmean(precision[p][:, :, i], 1)
-                entry[p][f"{reference}_minus_policy_mean_precision_95"] = _interval(diff)
+                entry[p][f"{reference}_minus_policy_mean_precision_95"] = _interval(
+                    diff
+                )
                 entry[p][f"share_of_replicates_{reference}_higher"] = float(
                     np.mean(diff > 0)
                 )

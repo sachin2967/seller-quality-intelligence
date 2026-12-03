@@ -33,6 +33,50 @@ def load_models():
     return clf_artifact["model"], clf_artifact["feature_names"], explainer
 
 
+QUEUE_PATH = PROJECT_ROOT / "data" / "processed" / "review_queues.csv"
+st.title("Seller Quality Intelligence")
+mode = st.radio(
+    "Dashboard view",
+    ["Monthly review queue", "Full-history diagnostics"],
+    horizontal=True,
+)
+if mode == "Monthly review queue":
+    st.caption(
+        "Historical Olist cohorts and point-in-time logistic regression scores. "
+        "Cohort membership uses observed outcomes from the historical study."
+    )
+    try:
+        queues = pd.read_csv(
+            QUEUE_PATH,
+            usecols=["cutoff", "seller_id", "score"],
+            dtype={"seller_id": str},
+        )
+    except (OSError, ValueError):
+        st.info("Build the review queues from the Olist CSVs before using this view.")
+        st.code(
+            "python scripts/evaluate_review_capacity.py "
+            "--demo-queues data/processed/review_queues.csv",
+            language="bash",
+        )
+        st.stop()
+    if queues.empty:
+        st.info("The review queue export has no eligible cutoffs.")
+        st.stop()
+    cutoff = st.selectbox(
+        "Monthly cutoff", sorted(queues["cutoff"].unique(), reverse=True)
+    )
+    budget = st.selectbox("Maximum sellers to review", [50, 100, 200], index=1)
+    cohort = queues.loc[queues["cutoff"] == cutoff, ["seller_id", "score"]]
+    queue = cohort.sort_values(["score", "seller_id"], ascending=[False, True]).head(
+        budget
+    )
+    queue = queue.reset_index(drop=True)
+    queue.index += 1
+    st.caption(f"{len(queue)} selected from {len(cohort)} eligible historical sellers")
+    st.dataframe(queue.rename(columns={"seller_id": "Seller", "score": "Model score"}))
+    st.stop()
+
+
 try:
     df = load_seller_data()
     model, feature_names, explainer = load_models()
@@ -62,7 +106,7 @@ def assign_segment(p):
 df["segment"] = [assign_segment(p) for p in probs]
 
 # --- UI HEADER ---
-st.title("🛒 E-Commerce Seller Quality & Performance Intelligence")
+st.header("Full-history diagnostics")
 st.markdown(
     "**Offline prototype:** Explore retrospective seller-condition scores, logistics diagnostics, "
     "and heuristic operations playbooks. Scores are not validated for future-risk decisions."

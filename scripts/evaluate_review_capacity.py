@@ -22,6 +22,7 @@ from src.modeling.capacity import (
     Window,
     apply_threshold,
     budget_thresholds,
+    review_order,
     seller_bootstrap,
 )
 from src.modeling.evaluation import review_budget_metrics
@@ -187,12 +188,17 @@ def frozen_threshold_policy(windows, seller_windows):
         result["test_windows"][name] = {}
         for index, budget in enumerate(BUDGETS):
             per_window = [
-                {"cutoff": row["cutoff"], **apply_threshold(w, name, thresholds[budget])}
+                {
+                    "cutoff": row["cutoff"],
+                    **apply_threshold(w, name, thresholds[budget]),
+                }
                 for w, row in test
             ]
             top_k = [row["policies"][name][index] for _, row in test]
             reviews = [r["reviews"] for r in per_window]
-            precisions = [r["precision"] for r in per_window if r["precision"] is not None]
+            precisions = [
+                r["precision"] for r in per_window if r["precision"] is not None
+            ]
             result["test_windows"][name][str(budget)] = {
                 "per_window": per_window,
                 "mean_reviews": mean(reviews),
@@ -209,7 +215,9 @@ def frozen_threshold_policy(windows, seller_windows):
     return result
 
 
-def evaluate_capacity(items, all_purchases=None, replicates=BOOTSTRAP_REPLICATES):
+def evaluate_capacity(
+    items, all_purchases=None, replicates=BOOTSTRAP_REPLICATES, *, demo_queues=None
+):
     cutoffs = rolling_cutoffs()
     split = split_windows(cutoffs)
     snapshots = build_temporal_snapshots(items, cutoffs)
@@ -233,6 +241,16 @@ def evaluate_capacity(items, all_purchases=None, replicates=BOOTSTRAP_REPLICATES
                 scores={k: np.asarray(v, dtype=float) for k, v in scores.items()},
             )
         )
+        if demo_queues is not None:
+            order = review_order(test.seller_id.to_numpy(), scores[LOGISTIC])
+            demo_queues.extend(
+                {
+                    "cutoff": date,
+                    "seller_id": test.seller_id.iloc[i],
+                    "score": scores[LOGISTIC][i],
+                }
+                for i in order
+            )
         windows.append(
             {
                 "cutoff": date,
@@ -310,6 +328,9 @@ def main():
         "--output", type=Path, default=ROOT / "reports/rolling_review_capacity.json"
     )
     parser.add_argument("--replicates", type=int, default=BOOTSTRAP_REPLICATES)
+    parser.add_argument(
+        "--demo-queues", type=Path, help="Export label-free dashboard queues."
+    )
     args = parser.parse_args()
     config = RawDataConfig.from_directory(args.raw_dir)
     loader = DataLoader(config)
@@ -318,7 +339,13 @@ def main():
     all_purchases = order_items.merge(orders, on="order_id")[
         ["seller_id", "order_purchase_timestamp", "order_status"]
     ]
-    report = evaluate_capacity(items, all_purchases, args.replicates)
+    demo_queues = [] if args.demo_queues else None
+    report = evaluate_capacity(
+        items, all_purchases, args.replicates, demo_queues=demo_queues
+    )
+    if args.demo_queues:
+        args.demo_queues.parent.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame(demo_queues).to_csv(args.demo_queues, index=False)
     report["raw_sha256"] = {
         path.name: hashlib.sha256(path.read_bytes()).hexdigest()
         for path in vars(config).values()
