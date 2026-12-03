@@ -1,0 +1,14 @@
+# Render Blueprint for the public dashboard demo (free web service).
+# Render builds Dockerfile.demo, which downloads and verifies the public Olist
+# data and trains the artifacts inside the image build.
+services:
+  - type: web
+    name: seller-quality-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.demo
+    dockerContext: .
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    domains:
+      - demo.sachinyadav.me

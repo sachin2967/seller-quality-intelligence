@@ -1,0 +1,20 @@
+name: Keep demo awake
+
+# Render's free plan stops an idle service after 15 minutes. One service running
+# all month stays inside the free plan's 750 instance hours. Set the repository
+# variable DEMO_URL to the deployed address to enable the ping.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    if: ${{ vars.DEMO_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request the health endpoint
+        run: curl -fsS --retry 5 --retry-delay 20 --max-time 120 "${{ vars.DEMO_URL }}/_stcore/health"

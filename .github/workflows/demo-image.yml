@@ -1,0 +1,44 @@
+name: Demo image
+
+on:
+  pull_request:
+    paths: [Dockerfile.demo, render.yaml, requirements.txt, src/**, streamlit_app/**, scripts/**, .github/workflows/demo-image.yml]
+  push:
+    branches: [master]
+    paths: [Dockerfile.demo, render.yaml, requirements.txt, src/**, streamlit_app/**, scripts/**, .github/workflows/demo-image.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the hosted demo image
+        run: docker build -f Dockerfile.demo -t seller-demo .
+      - name: Start the dashboard with the hosted memory limit
+        run: |
+          docker run -d --name demo --memory=512m -p 8501:8501 seller-demo
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8501/_stcore/health; then echo; break; fi
+            sleep 2
+          done
+          curl -fsS http://localhost:8501/_stcore/health
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Render the dashboard in a browser
+        run: |
+          python -m pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+          python scripts/smoke_demo.py http://localhost:8501
+      - name: Report memory and logs
+        if: always()
+        run: |
+          docker stats --no-stream demo
+          docker inspect -f 'OOMKilled={{.State.OOMKilled}} Running={{.State.Running}}' demo
+          docker logs demo 2>&1 | tail -50
+          test "$(docker inspect -f '{{.State.Running}}' demo)" = true

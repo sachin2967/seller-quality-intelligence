@@ -116,6 +116,12 @@ st.warning(
     "Cross-validation measures retrospective label reconstruction, not early-warning performance. "
     "No causal or financial impact has been established."
 )
+st.caption(
+    "Data: [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) "
+    "(CC BY-NC-SA 4.0). Non-commercial portfolio demo · "
+    "[source code](https://github.com/sachin2967/seller-quality-intelligence) · "
+    "[case study](https://sachinyadav.me/projects/seller-quality.html)"
+)
 
 st.divider()
 

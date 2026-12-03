@@ -12,6 +12,8 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce?datasetVersionNumber=2"
+# Kaggle rejects the default python-requests User-Agent with a 404.
+HEADERS = {"User-Agent": "seller-quality-intelligence-data-fetch/1.0"}
 EXPECTED_ROWS = {
     "olist_orders_dataset.csv": 99441,
     "olist_order_items_dataset.csv": 112650,
@@ -32,7 +34,7 @@ def main():
     archive = destination / "olist_v2.zip"
     if not archive.exists():
         temporary = archive.with_suffix(".download")
-        with requests.get(SOURCE, stream=True, timeout=(10, 120)) as response:
+        with requests.get(SOURCE, headers=HEADERS, stream=True, timeout=(10, 120)) as response:
             response.raise_for_status()
             total = 0
             with temporary.open("wb") as stream:
