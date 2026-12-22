@@ -65,7 +65,7 @@ explanation, measured on the final challenger. It excludes HTTP overhead.
 | Validation AP | v1 0.8384, v2 0.7854 | Positive difference |
 | v2 − v1 AP (95% paired interval) | −0.0530 (−0.0910 to −0.0141) | |
 | Bootstrap probability of higher AP | 0.001 | ≥ 0.80 |
-| p95 latency | See the [run report](../model_v2_report.json) | ≤ 10 ms |
+| p95 latency | See the [run report](../reports/model_v2_report.json) | ≤ 10 ms |
 | Decision | **Retain v1** | All checks must pass |
 
 ## March holdout
@@ -98,7 +98,7 @@ results. Neither is a usable decision rule.
 **Reported policy.** Each month, review the *k* highest-scoring sellers,
 where *k* is the review capacity. Ranking happens at the cutoff and uses only
 that cutoff's scores, so it needs no fitted threshold and no labels. On the
-March holdout ([report](../model_v2_report.json), `review_budgets`):
+March holdout ([report](../reports/model_v2_report.json), `review_budgets`):
 
 | Budget *k* | v1 caught (precision / recall) | v2 caught (precision / recall) |
 | ---: | ---: | ---: |

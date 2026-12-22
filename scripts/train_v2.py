@@ -528,7 +528,7 @@ def main():
             "max_explanation_additivity_error": additivity_error,
             "global_importance": importance,
         }
-        (ROOT / "model_v2_report.json").write_text(
+        (ROOT / "reports" / "model_v2_report.json").write_text(
             json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8"
         )
         make_plots(holdout, scores, (tp, fp), importance, winner)

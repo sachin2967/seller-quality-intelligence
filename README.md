@@ -30,6 +30,27 @@ associations, and a diagnostic FastAPI/Streamlit demo.
 
 *The marketplace overview shows the retrospective Olist demo with the evaluation caveat visible.*
 
+## Start here: the notebook
+
+[**`notebooks/seller_risk_walkthrough.ipynb`**](notebooks/seller_risk_walkthrough.ipynb) builds the method step by step, in plain language:
+
+safe joins → defining the outcome → features as of a date → labels that had matured →
+logistic regression → a top-*k* review list → why the tuned LightGBM was rejected.
+
+Outputs are saved, so it reads on GitHub without running anything. Its last cell checks
+every key number against the recorded results. The rest of this repository is the
+production version of the same logic: tested modules, an API and a dashboard.
+
+<details><summary>Run it yourself</summary>
+
+```bash
+pip install -r requirements.txt jupyter matplotlib
+python scripts/download_olist.py              # downloads the public Olist data
+jupyter lab notebooks/seller_risk_walkthrough.ipynb
+```
+
+</details>
+
 ## Highlights
 
 - **Point-in-time snapshots:** retain orders delivered by the cutoff, and mask reviews
@@ -64,10 +85,10 @@ sellers, so precision equalled prevalence. The reported decision rule is instead
 monthly top-*k* review budget. At *k* = 50/100/200, v1 caught 48/92/178 adverse
 outcomes on the March holdout, against 44/88/175 for v2.
 
-See the [development protocol](docs/MODEL_DEVELOPMENT.md) and [full report](model_v2_report.json)
+See the [development protocol](docs/MODEL_DEVELOPMENT.md) and [full report](reports/model_v2_report.json)
 for ROC-AUC, Brier scores, the validation gate, and a from-scratch reproduction check.
 
-### Temporal observational benchmark (`temporal_benchmark_report.json`)
+### Temporal observational benchmark (`reports/temporal_benchmark_report.json`)
 
 The full-release rerun uses the same 6 scheduled cutoffs
 as the original benchmark and holds out 2018-03-27. The class-weighted logistic
@@ -100,7 +121,7 @@ Rows repeat sellers across periods, and excluded incomplete future deliveries ca
 bias observed risk. The single holdout has no uncertainty interval, calibration,
 tuned decision threshold, or intervention result.
 
-### Retrospective full-history benchmark (`benchmark_report.json`)
+### Retrospective full-history benchmark (`reports/benchmark_report.json`)
 
 1,104 → 2,462 sellers and
 401 → 843 labeled at-risk
@@ -122,7 +143,7 @@ in-sample and descriptive only.
 
 ### Rolling validation
 
-The [rolling report](full_rolling_benchmark_report.json) records 11
+The [rolling report](reports/full_rolling_benchmark_report.json) records 11
 eligible monthly windows. On the latest cutoff (2018-04-01),
 974 sellers were evaluated. Training labels matured by
 each cutoff, and review capacity was fixed at 10%.
@@ -249,8 +270,8 @@ git clone https://github.com/sachin2967/seller-quality-intelligence.git
 cd seller-quality-intelligence
 python -m venv .venv && source .venv/bin/activate     # Windows: .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-make train       # retrospective CV, Cox fit, model artifacts, benchmark_report.json
-make temporal    # point-in-time benchmark, temporal_benchmark_report.json
+make train       # retrospective CV, Cox fit, model artifacts, reports/benchmark_report.json
+make temporal    # point-in-time benchmark, reports/temporal_benchmark_report.json
 make api         # http://127.0.0.1:8000/docs
 make dashboard   # Streamlit demo
 make test        # lint and offline tests
@@ -307,6 +328,8 @@ access controls. See [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
 | Path | Responsibility |
 | --- | --- |
+| `notebooks/` | The method, step by step |
+| `reports/` | Recorded results as JSON |
 | `src/data/loader.py` | CSV loading, validation, item-grain joins, review deduplication |
 | `src/features/builder.py` | Seller aggregates and retrospective label |
 | `src/evaluation/temporal.py` | Point-in-time snapshot construction |

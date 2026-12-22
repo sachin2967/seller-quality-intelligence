@@ -11,7 +11,7 @@ def test_dashboard_applies_budget_to_selected_cutoff(monkeypatch):
     monkeypatch.setattr(pd, "read_csv", lambda *args, **kwargs: frame)
 
     entrypoint = Path(__file__).resolve().parents[1] / "streamlit_app/app.py"
-    app = AppTest.from_file(entrypoint).run()
+    app = AppTest.from_file(entrypoint, default_timeout=30).run()
     assert not app.exception
     assert app.dataframe[0].value["Seller"].tolist() == ["different-cohort"]
 

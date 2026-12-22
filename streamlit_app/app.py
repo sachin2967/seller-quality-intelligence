@@ -299,7 +299,7 @@ with tab2:
 with tab3:
     st.subheader("Retrospective Offline Evaluation")
 
-    benchmark_json = PROJECT_ROOT / "benchmark_report.json"
+    benchmark_json = PROJECT_ROOT / "reports" / "benchmark_report.json"
     if benchmark_json.exists():
         import json
 

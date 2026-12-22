@@ -41,7 +41,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data/raw")
     parser.add_argument(
-        "--output", type=Path, default=ROOT / "full_rolling_benchmark_report.json"
+        "--output", type=Path, default=ROOT / "reports" / "full_rolling_benchmark_report.json"
     )
     args = parser.parse_args()
     config = RawDataConfig.from_directory(args.data_dir)
