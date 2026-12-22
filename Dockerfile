@@ -16,7 +16,7 @@ COPY src/ src/
 COPY api/ api/
 COPY scripts/ scripts/
 COPY streamlit_app/ streamlit_app/
-COPY benchmark_report.json temporal_benchmark_report.json ./
+COPY reports/benchmark_report.json reports/temporal_benchmark_report.json ./reports/
 RUN mkdir -p data/raw data/processed models && chown -R app:app /app
 
 USER app

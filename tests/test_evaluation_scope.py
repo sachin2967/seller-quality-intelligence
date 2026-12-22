@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 def test_benchmark_report_discloses_non_prospective_scope():
-    report_path = Path(__file__).resolve().parent.parent / "benchmark_report.json"
+    report_path = Path(__file__).resolve().parent.parent / "reports" / "benchmark_report.json"
     report = json.loads(report_path.read_text(encoding="utf-8"))
 
     scope = report["evaluation_scope"]
