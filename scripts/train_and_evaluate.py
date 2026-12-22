@@ -168,6 +168,7 @@ def run_pipeline():
     }
 
     report_path = project_root / "reports" / "benchmark_report.json"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
     with open(report_path, "w") as f:
         json.dump(benchmark_report, f, indent=2)
 

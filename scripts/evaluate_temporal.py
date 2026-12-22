@@ -112,6 +112,7 @@ def main():
             "no calibration, decision threshold selection, prospective deployment, or intervention evaluation",
         ],
     }
+    (root / "reports").mkdir(exist_ok=True)
     (root / "reports" / "temporal_benchmark_report.json").write_text(
         json.dumps(report, indent=2), encoding="utf-8"
     )

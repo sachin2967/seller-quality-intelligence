@@ -30,6 +30,27 @@ associations, and a diagnostic FastAPI/Streamlit demo.
 
 *The marketplace overview shows the retrospective Olist demo with the evaluation caveat visible.*
 
+## Start here: the notebook
+
+[**`notebooks/seller_risk_walkthrough.ipynb`**](notebooks/seller_risk_walkthrough.ipynb) builds the method step by step, in plain language:
+
+safe joins → defining the outcome → features as of a date → labels that had matured →
+logistic regression → a top-*k* review list → why the tuned LightGBM was rejected.
+
+Outputs are saved, so it reads on GitHub without running anything. Its last cell checks
+every key number against the recorded results. The rest of this repository is the
+production version of the same logic: tested modules, an API and a dashboard.
+
+<details><summary>Run it yourself</summary>
+
+```bash
+pip install -r requirements.txt jupyter matplotlib
+python scripts/download_olist.py              # downloads the public Olist data
+jupyter lab notebooks/seller_risk_walkthrough.ipynb
+```
+
+</details>
+
 ## Highlights
 
 - **Point-in-time snapshots:** retain orders delivered by the cutoff, and mask reviews
@@ -307,6 +328,8 @@ access controls. See [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
 | Path | Responsibility |
 | --- | --- |
+| `notebooks/` | The method, step by step |
+| `reports/` | Recorded results as JSON |
 | `src/data/loader.py` | CSV loading, validation, item-grain joins, review deduplication |
 | `src/features/builder.py` | Seller aggregates and retrospective label |
 | `src/evaluation/temporal.py` | Point-in-time snapshot construction |
